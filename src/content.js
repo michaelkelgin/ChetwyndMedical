@@ -7,9 +7,9 @@ const news = [
     date: "2026-10-22",
     tags: ["News"],
     html: `
-      <p>This is the first public version of chetwyndmedical.ca. It's a place for us to post news, meetings, and a way to reach the association.</p>
-      <p>We don't have a public phone line or mailing address on the site yet. If we don't know something, we say so.</p>
-      <p>If you need care, use the Chetwynd Hospital and Health Centre. We don't book appointments here.</p>
+      <p>This is the first public version of our site. It's where we share news, and where you can reach us.</p>
+      <p>We don't have a public phone line or mailing address here yet. If we don't know something, we say so.</p>
+      <p>If you need care, please use the hospital. We can't book an appointment from this page, and we don't want your private health details sent here.</p>
     `,
   },
   {

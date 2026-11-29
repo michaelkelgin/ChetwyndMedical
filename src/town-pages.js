@@ -120,7 +120,7 @@ function renderTown(esc) {
   </section>`;
 
   const careersMain = `<div class="town">
-    <p class="town-lead">Thinking of moving here? These are the offers Northern Health and the Province had in public on ${CHECKED}. They change. If a number isn't on the linked page, we mark it <span class="town-mark">[TO CONFIRM]</span> instead of guessing. This page doesn't book appointments, and it isn't the place for a patient's story.</p>
+    <p class="town-lead">Patients: this page is not for booking care. If you want to come work beside us, these are the offers Northern Health and the Province had in public on ${CHECKED}. They change. If a number isn't on the linked page, we mark it <span class="town-mark">[TO CONFIRM]</span> instead of guessing.</p>
     <div class="town-cta-row">
       ${cta("https://physicianjobs.northernhealth.ca/ViewJobPosting/192", "Chetwynd family-medicine posting")}
       ${cta("https://physicianjobs.northernhealth.ca/", "All Northern Health physician jobs")}
@@ -271,7 +271,7 @@ function renderTown(esc) {
   }).join("");
 
   const communityMain = `<div class="town">
-    <p class="town-lead">Chetwynd sits where the highway bends, under a hill of aspens, with a chainsaw carving holding up the welcome sign. The facts below are the ones a public source would stand behind on ${CHECKED}. Distances, prices, and temperatures are cited. A claim that could not be checked is marked <span class="town-mark">[TO CONFIRM]</span> or left out.</p>
+    <p class="town-lead">This is the town we come home to. The highway bends here, under a hill of aspens, and a chainsaw carving holds up the welcome sign. What follows is what we could check on ${CHECKED}. If we couldn't check it, we left it out or marked it <span class="town-mark">[TO CONFIRM]</span>.</p>
     <figure class="town-photo town-photo-wide">
       <img src="/assets/images/town/welcome-sign.jpg" width="1400" height="1050" alt="A wooden Welcome to Chetwynd sign, with a chainsaw carving of a standing figure at the right-hand post and bare aspen trees behind." loading="lazy" decoding="async">
       <figcaption>Welcome sign and a roadside carving. Photo by Andybremner2012, <a href="https://commons.wikimedia.org/wiki/File:Chetwynd%27s_welcome_sign.JPG">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Resized for this site; the licence is unchanged.</figcaption>
@@ -345,7 +345,7 @@ function renderTown(esc) {
             <figcaption>Kinuseo Falls. Photo by Urban Walnut, <a href="https://commons.wikimedia.org/wiki/File:Kinuseo_Falls.jpg">Wikimedia Commons</a>, public domain.</figcaption>
           </figure>
           <h3>Kinuseo Falls</h3>
-          <p>BC Parks says the Murray River plunges 60 metres at Kinuseo Falls in Monkman Park, and describes that drop as higher than Niagara Falls. The falls are 60 kilometres south of Tumbler Ridge. From Chetwynd, Highway 29 runs south to Tumbler Ridge. A single kilometre figure for the whole drive from Chetwynd was not taken from BC Parks, so it is not invented here.</p>
+          <p>BC Parks says the Murray River plunges 60 metres at Kinuseo Falls in Monkman Park, and describes that drop as higher than Niagara Falls. The falls are 60 kilometres south of Tumbler Ridge. From Chetwynd, Highway 29 runs south to Tumbler Ridge. We don't have one official distance for the whole drive, so we aren't guessing it.</p>
           <p><a href="https://bcparks.ca/monkman-park/">BC Parks: Monkman Park</a></p>
         </article>
       </div>
@@ -430,7 +430,7 @@ function renderTown(esc) {
   </div>`;
 
   const peopleMain = `<div class="town">
-    <p class="town-lead">We're the people who work in this hospital and live in this town. One story is ready to play. The rest of the titles are waiting on a video or a recording.</p>
+    <p class="town-lead">We look after our neighbours, and then we see them in town. The words further down are ours. One story is ready to play. The other titles are waiting on a video or a recording, and we won't invent a life story to fill them.</p>
     ${featured ? videoSlot(featured) : ""}
     <!--BIOS-->
     <section class="town-section" aria-labelledby="more-stories">

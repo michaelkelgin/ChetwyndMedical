@@ -221,7 +221,7 @@ function heroHome() {
     <div class="hero-slides">${heroPicture("highway")}</div>
     <div class="hero-shade"></div>
     <div class="wrap hero-inner">
-      <h1>We live in this valley, and we work at the hospital. This site is us. We want care in Chetwynd to be better, and we're on the same side as the neighbours who do too.</h1>
+      <h1>We live in this valley, and we look after people at the hospital. If you are our patient, we want you to feel that we are trying. This site is us saying that, in plain words.</h1>
       ${heroCredit("highway")}
     </div>
   </section>`;
@@ -368,8 +368,8 @@ function contactCard() {
 function careCallout() {
   return `<section class="care-band">
     <h2>Finding care in Chetwynd</h2>
-    <p>This website is for the medical staff association. It does not book appointments, and it is not the place to send personal health information.</p>
-    <p>If you need care tonight, call 9-1-1 or go to the emergency department. Northern Health lists the Chetwynd Hospital and Health Centre at 5500 Hospital Road, Chetwynd, BC V0C 1J0, phone 250-788-2236, open 24 hours.</p>
+    <p>If you need us tonight, don't wait on this website. Call 9-1-1 or come to the emergency department.</p>
+    <p>Northern Health lists the Chetwynd Hospital and Health Centre at 5500 Hospital Road, Chetwynd, BC V0C 1J0, phone 250-788-2236, open 24 hours. We don't book appointments here, and this isn't the place for a patient's private details.</p>
     <p><a href="https://www.northernhealth.ca/find-a-facility/hospitals/chetwynd-hospital-and-health-centre">Northern Health facility page</a></p>
   </section>`;
 }
@@ -529,7 +529,7 @@ add({
     </a>
     <a class="info-card" href="/our-people/">
       <h2>Our People</h2>
-      <p>The doctors and staff we can name, in our own words. Come say hello.</p>
+      <p>The people who look after you here, in our own words.</p>
       <span class="more">More +</span>
     </a>
     <a class="info-card" href="/about/team/">
@@ -576,8 +576,8 @@ add({
   sidebar: aboutSidebar("/about/team/"),
   plain: "Our team Chetwynd hospital people named on Our People",
   main: `<div class="prose">
-    <p>We're a small group in a small hospital town. You might see us at the rink, in the grocery line, or on a long night in emergency. The people we can put a name to are on <a href="/our-people/">Our People</a>.</p>
-    <p>A few seats aren't named here yet. We'd rather leave them blank than invent someone.</p>
+    <p>We're a small group at a small hospital. You may know us from the clinic, and also from the rink or the grocery line. We try to be worthy of that. The people we can name are on <a href="/our-people/">Our People</a>.</p>
+    <p>A few seats aren't named here yet. We won't invent a person to fill a gap.</p>
     ${madisonQuote()}
   </div>`,
 });
@@ -706,7 +706,7 @@ add({
     </div>`,
   plain: "Contact Admin@chetwyndmedical.ca form phone mailing address placeholder Chetwynd Hospital and Health Centre 5500 Hospital Road 250-788-2236",
   main: `<div class="prose">
-      <p>Write to ${emailLink()}, or use the form. A star means we need that field. We don't have a public phone or mailing address on this site yet.</p>
+      <p>Write to ${emailLink()}, or use the form. A star means we need that field. Please don't include a patient's private health details. We don't have a public phone or mailing address on this site yet.</p>
     </div>
     <form class="stack-form" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="contact">
