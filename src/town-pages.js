@@ -68,26 +68,42 @@ function renderTown(esc) {
     </section>`;
   }
 
-  function videoSlot(item) {
-    const id = YT_ID.test(item.youtubeId || "") ? item.youtubeId : "";
+  function creditLine(item) {
     const title = esc(item.title);
-    if (!id) {
-      const kind = item.kind === "audio" ? "Audio" : "Video";
-      return `<article class="town-card${item.kind === "audio" ? " is-audio" : ""}">
-        <p class="town-card-kind">${kind} · coming soon</p>
-        <h3>${title}</h3>
+    const performer = item.performer ? esc(item.performer) : "";
+    if (!performer) return title;
+    return title + ", " + performer;
+  }
+
+  function videoSlot(item, featured) {
+    const title = esc(item.title);
+    const credit = item.performer ? `<p class="town-card-kind">${creditLine(item)}</p>` : "";
+    const id = YT_ID.test(item.youtubeId || "") ? item.youtubeId : "";
+    const audio = item.audio && String(item.audio).startsWith("/assets/") ? esc(item.audio) : "";
+    if (audio && item.kind === "audio") {
+      const heading = featured ? "h2" : "h3";
+      return `<article class="${featured ? "town-feature" : "town-card is-audio"}">
+        <${heading}>${title}</${heading}>
+        ${credit}
+        <audio controls preload="none" src="${audio}">
+          <a href="${audio}">Listen to ${title}</a>
+        </audio>
         <p>${marks(item.caption)}</p>
       </article>`;
     }
+    if (!id) return "";
     const src = "https://www.youtube-nocookie.com/embed/" + id;
-    return `<article class="town-feature">
-      <h2>${title}</h2>
+    const playWord = item.kind === "audio" ? "Play audio" : "Play video";
+    const heading = featured ? "h2" : "h3";
+    return `<article class="${featured ? "town-feature" : "town-card"}">
+      <${heading}>${title}</${heading}>
+      ${credit}
       <div class="yt-slot">
         <button type="button" class="yt-play" data-yt-src="${esc(src)}" data-yt-title="${title}">
           <span class="yt-play-face" aria-hidden="true">
             <svg viewBox="0 0 80 80" width="80" height="80"><circle cx="40" cy="40" r="38" fill="#3d2415"/><path d="M34 26 L58 40 L34 54 Z" fill="#fff"/></svg>
           </span>
-          <span class="yt-play-label">Play video: ${title}</span>
+          <span class="yt-play-label">${playWord}: ${title}</span>
         </button>
         <noscript>
           <iframe class="yt-frame" src="${src}" title="${title}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -429,19 +445,17 @@ function renderTown(esc) {
     </section>
   </div>`;
 
+  const moreStories = rest.map(function (item) { return videoSlot(item, false); }).filter(Boolean);
   const peopleMain = `<div class="town">
-    <p class="town-lead">We look after our neighbours, and then we see them in town. The words further down are ours. One story is ready to play. The other titles are waiting on a video or a recording, and we won't invent a life story to fill them.</p>
-    ${featured ? videoSlot(featured) : ""}
+    <p class="town-lead">We look after our neighbours, and then we see them in town. The words further down are ours. Everyone featured here chose to be part of this, and can ask us to take their piece down any time.</p>
+    ${featured ? videoSlot(featured, true) : ""}
     <!--BIOS-->
-    <section class="town-section" aria-labelledby="more-stories">
-      <h2 id="more-stories">More stories, when they are ready</h2>
-      <p>Coming soon. We won't invent a biography to fill the gap.</p>
+    ${moreStories.length ? `<section class="town-section" aria-labelledby="more-stories">
+      <h2 id="more-stories">More from our people</h2>
       <ul class="town-card-grid">
-        ${rest.map(function (item) {
-          return `<li>${videoSlot(item)}</li>`;
-        }).join("")}
+        ${moreStories.map(function (html) { return `<li>${html}</li>`; }).join("")}
       </ul>
-    </section>
+    </section>` : ""}
     <p class="town-fine">The player uses YouTube's privacy-enhanced domain, youtube-nocookie.com, and it does not load until you press play. Caption controls, if the video has them, are inside the player.</p>
   </div>`;
 
@@ -468,7 +482,7 @@ function renderTown(esc) {
       {
         path: "/our-people/",
         title: "Our People",
-        description: "Videos and audio from Chetwynd medical staff. Emmanuel the Pius is ready to play. The other titles are coming soon, with no biographies yet.",
+        description: "Emmanuel the Pius, from our people in Chetwynd. Everyone featured here chose to be part of this.",
         kicker: "We look after our neighbours here.",
         heroTitle: "Our people",
         main: peopleMain,
