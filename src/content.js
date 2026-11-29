@@ -7,31 +7,9 @@ const news = [
     date: "2026-10-22",
     tags: ["News"],
     html: `
-      <p>This website is the first public version of chetwyndmedical.ca. It gives facility-based physicians and medical staff in Chetwynd a shared place for announcements, meetings, and a way to reach the association.</p>
-      <p>Leadership names, a direct phone line, a mailing address, member sign-in, and online payments are not filled in yet. Where a fact is still unknown, the page says [placeholder] instead of guessing.</p>
-      <p>People looking for medical care should use the Chetwynd Hospital and Health Centre, not this website. The association does not book appointments.</p>
-    `,
-  },
-  {
-    slug: "member-payments-not-open-yet",
-    title: "Member payments are not open on this site yet",
-    date: "2026-10-08",
-    tags: ["Payments", "News"],
-    html: `
-      <p>Some medical staff associations collect dues or accept contributions online. That is not switched on here.</p>
-      <p>[placeholder] The dues amount, what the money would support, and which payment service would be used still have to be decided and then published.</p>
-      <p>Until those details exist, use the contact form. Do not send card numbers by email or through this website.</p>
-    `,
-  },
-  {
-    slug: "peer-support-planning-note",
-    title: "Peer support for local physicians is still a planning note",
-    date: "2026-09-15",
-    tags: ["Support"],
-    html: `
-      <p>Physicians in other communities sometimes have a confidential way to talk with a trained peer. Chetwynd does not yet have that pathway described on this site.</p>
-      <p>[placeholder] Referral steps, hours, and a coordinator will be added only after the association confirms them. Nothing on this page is a working referral line.</p>
-      <p>If someone needs urgent help, call emergency services or go to the Chetwynd Hospital and Health Centre emergency department, which Northern Health lists as open 24 hours. Do not wait on a program that is not posted yet.</p>
+      <p>This is the first public version of our site. It's where we share news, and where you can reach us.</p>
+      <p>We don't have a public phone line or mailing address here yet. If we don't know something, we say so.</p>
+      <p>If you need care, please use the hospital. We can't book an appointment from this page, and we don't want your private health details sent here.</p>
     `,
   },
   {
@@ -40,9 +18,9 @@ const news = [
     date: "2026-08-20",
     tags: ["Onboarding"],
     html: `
-      <p>Physicians who are arranging work in Chetwynd will eventually find a short local checklist here: who to call first, how privileges are requested, and what new staff have found useful in the first month.</p>
-      <p>[placeholder] Those steps, local contacts, and any notes about housing or travel are not confirmed for this draft.</p>
-      <p>Northern Health remains the authority for hospital privileges and facility orientation. This association page will only point to that process, not replace it.</p>
+      <p>If you're arranging work at the hospital, we want a short local checklist here one day: who to call first, how privileges are requested, and what the first month is actually like.</p>
+      <p>Those steps aren't confirmed yet, so we aren't pretending they are.</p>
+      <p>Northern Health still handles hospital privileges and orientation. We'll point to that. We won't replace it.</p>
     `,
   },
   {
@@ -51,27 +29,14 @@ const news = [
     date: "2026-07-09",
     tags: ["Education"],
     html: `
-      <p>Medical staff in Chetwynd work on the traditional territory of the Treaty 8 Nations, as Northern Health describes this community. Learning about cultural safety and humility belongs in the life of the association.</p>
-      <p>[placeholder] Session dates, facilitators, and a reading list chosen with local Nations are not set. This page is a marker for that future note, not an announcement of a scheduled session.</p>
-      <p>A website paragraph is not a substitute for guidance from Treaty 8 Nations.</p>
+      <p>We work on the traditional territory of the Treaty 8 Nations, which is how Northern Health describes this community. Learning about cultural safety belongs in our life here.</p>
+      <p>No session is booked. No facilitator is named. This note is a marker, not an invitation to a class.</p>
+      <p>A paragraph on a website is not guidance from Treaty 8 Nations.</p>
     `,
   },
 ];
 
 const events = [
-  {
-    slug: "executive-check-in-2026-10-29",
-    title: "Executive check-in [placeholder]",
-    date: "2026-10-29",
-    time: "12:00 p.m. to 1:00 p.m.",
-    tag: "Executive",
-    place: "[placeholder — room or video link to be confirmed]",
-    holiday: false,
-    html: `
-      <p>A short working meeting for the officers who keep the association moving between full medical staff gatherings. Agenda, chair, and dial-in details are not confirmed.</p>
-      <p>This listing is a sample so the calendar has a shape. It is not an official notice until the association publishes a real date.</p>
-    `,
-  },
   {
     slug: "remembrance-day-2026-11-11",
     title: "Remembrance Day",
@@ -81,56 +46,6 @@ const events = [
     place: "Public holiday in British Columbia",
     holiday: true,
     html: "",
-  },
-  {
-    slug: "medical-staff-meeting-2026-11-18",
-    title: "Medical staff meeting [placeholder]",
-    date: "2026-11-18",
-    time: "7:00 p.m. to 8:30 p.m.",
-    tag: "MSA",
-    place: "[placeholder — location to be confirmed]",
-    holiday: false,
-    html: `
-      <p>A general meeting for facility-based medical staff in Chetwynd. Typical business would include a short report from the officers, time for local issues, and any items the health authority has asked the group to consider.</p>
-      <p>[placeholder] Whether this November date is real, who may attend, and where the meeting sits are not confirmed.</p>
-    `,
-  },
-  {
-    slug: "onboarding-conversation-2026-11-25",
-    title: "Onboarding conversation [placeholder]",
-    date: "2026-11-25",
-    time: "12:15 p.m. to 1:00 p.m.",
-    tag: "Education",
-    place: "[placeholder — location to be confirmed]",
-    holiday: false,
-    html: `
-      <p>A lunch-hour conversation aimed at physicians who are new to the Chetwynd Hospital and Health Centre. The point is practical: how the building works, who to ask, and what the association is for.</p>
-      <p>[placeholder] Speaker and room are not assigned.</p>
-    `,
-  },
-  {
-    slug: "executive-check-in-2026-12-09",
-    title: "Executive check-in [placeholder]",
-    date: "2026-12-09",
-    time: "12:00 p.m. to 1:00 p.m.",
-    tag: "Executive",
-    place: "[placeholder — room or video link to be confirmed]",
-    holiday: false,
-    html: `
-      <p>Another sample officer check-in on the draft calendar. Use it only as a preview of how meetings will be listed.</p>
-    `,
-  },
-  {
-    slug: "medical-staff-meeting-2026-12-16",
-    title: "Medical staff meeting [placeholder]",
-    date: "2026-12-16",
-    time: "7:00 p.m. to 8:30 p.m.",
-    tag: "MSA",
-    place: "[placeholder — location to be confirmed]",
-    holiday: false,
-    html: `
-      <p>A second sample medical staff meeting. [placeholder] Topics are not set.</p>
-    `,
   },
   {
     slug: "christmas-day-2026-12-25",
@@ -151,30 +66,6 @@ const events = [
     place: "Public holiday in British Columbia",
     holiday: true,
     html: "",
-  },
-  {
-    slug: "medical-staff-meeting-2027-01-14",
-    title: "Medical staff meeting [placeholder]",
-    date: "2027-01-14",
-    time: "7:00 p.m. to 8:30 p.m.",
-    tag: "MSA",
-    place: "[placeholder — location to be confirmed]",
-    holiday: false,
-    html: `
-      <p>A sample January meeting so the calendar extends past the holidays. [placeholder] Confirm or replace this date before relying on it.</p>
-    `,
-  },
-  {
-    slug: "executive-check-in-2027-01-21",
-    title: "Executive check-in [placeholder]",
-    date: "2027-01-21",
-    time: "12:00 p.m. to 1:00 p.m.",
-    tag: "Executive",
-    place: "[placeholder — room or video link to be confirmed]",
-    holiday: false,
-    html: `
-      <p>A sample January officer meeting. [placeholder]</p>
-    `,
   },
 ];
 

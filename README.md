@@ -22,7 +22,7 @@ python3 -m http.server 4173 --directory dist
 ## Pages
 
 - `/` Home, with recent news and a sample calendar
-- `/about/` and purpose, team, roles, job postings
+- `/about/` and mission and goals, team, and healthcare careers (`/about/healthcare-careers/`; `/about/job-postings/` redirects there)
 - `/news/` plus one page per note
 - `/awards/`
 - `/partners/`
