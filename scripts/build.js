@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { news, events, board, support, roles, partners, photos } = require("../src/content");
+const { news, events, board, support, photos } = require("../src/content");
 const { renderTown } = require("../src/town-pages");
 
 const root = path.join(__dirname, "..");
@@ -30,10 +30,7 @@ const nav = [
   { label: "Our People", href: "/our-people/" },
   { label: "Community", href: "/community/" },
   { label: "News", href: "/news/" },
-  { label: "Awards", href: "/awards/" },
-  { label: "Partners", href: "/partners/" },
   { label: "Calendar", href: "/calendar/" },
-  { label: "Contribute", href: "/contribute/" },
   { label: "Contact", href: "/contact/" },
   { label: "Members", href: "/members/" },
 ];
@@ -50,10 +47,7 @@ const footerLeft = [
 ];
 const footerRight = [
   ["News", "/news/"],
-  ["Awards", "/awards/"],
-  ["Partners", "/partners/"],
   ["Calendar", "/calendar/"],
-  ["Contribute", "/contribute/"],
   ["Contact", "/contact/"],
 ];
 
@@ -370,9 +364,28 @@ function personCards(list) {
       <div class="avatar" aria-hidden="true">${esc(person[2])}</div>
       <h3>[placeholder]</h3>
       <p class="role">${esc(person[1])}</p>
-      <a class="more" href="/about/roles/#${person[0]}">More +</a>
+      <a class="more" href="/about/roles/">More +</a>
     </li>`;
   }).join("")}</ul>`;
+}
+
+function madisonQuote() {
+  return `<blockquote class="pullquote">
+      <p>If men were angels, no government would be necessary. If angels were to govern men, neither external nor internal controls on government would be necessary. In framing a government which is to be administered by men over men, the great difficulty lies in this: you must first enable the government to control the governed; and in the next place oblige it to control itself.</p>
+      <footer><a href="https://guides.loc.gov/federalist-papers/text-51-60">James Madison, Federalist No. 51, February 6, 1788</a></footer>
+    </blockquote>
+    <ul class="quote-points">
+      <li>Government exists because people are flawed. Rules are how a community protects each person's rights.</li>
+      <li>It has to stay limited, because the people in charge are not angels either.</li>
+      <li>Elections are the main check, since the public can remove them. Separation of powers is the other check: each part of government has to restrain the rest.</li>
+    </ul>`;
+}
+
+function rosterPhoto(base, width, height, alt) {
+  return `<picture>
+      <source srcset="/assets/images/people/${base}.webp" type="image/webp">
+      <img src="/assets/images/people/${base}.jpg" width="${width}" height="${height}" alt="${esc(alt)}" loading="lazy" decoding="async">
+    </picture>`;
 }
 
 function monthGrid(year, month) {
@@ -445,12 +458,12 @@ add({
     </a>
     <a class="info-card" href="/about/team/">
       <h2>Our Team</h2>
-      <p>Board seats and support roles are listed here. Names are still [placeholder] until the association confirms who holds them.</p>
+      <p>The seats are listed here. People the association has named are on Our Roles.</p>
       <span class="more">More +</span>
     </a>
     <a class="info-card" href="/about/roles/">
       <h2>Our Roles</h2>
-      <p>A plain-language sketch of what each seat is expected to do. Final wording should follow the association's own rules.</p>
+      <p>The people in the named seats, in the association's own voice.</p>
       <span class="more">More +</span>
     </a>
     <a class="info-card" href="/about/job-postings/">
@@ -479,10 +492,7 @@ add({
       <li>Meet health authority leaders, including physicians in formal leadership roles, often enough for the conversation to be real.</li>
     </ol>
     <p>This page is a plain summary for the website. It is not a copy of a memorandum, and it does not replace the association's own constitution. [placeholder] Link that document here when it is ready to share.</p>
-    <blockquote class="pullquote">
-      <p>[placeholder quote] A short note from a member or a health authority partner can sit here after the wording and the permission are both confirmed.</p>
-      <footer>[placeholder], [role]</footer>
-    </blockquote>
+    ${madisonQuote()}
   </div>`,
 });
 
@@ -495,7 +505,7 @@ add({
   sidebar: aboutSidebar("/about/team/"),
   plain: "Team board president treasurer physician lead administrator placeholder names",
   main: `<div class="prose">
-    <p>These are the seats a local medical staff association typically fills. Nobody is named below, because this draft does not invent people. Each name line stays [placeholder] until the association confirms it.</p>
+    <p>These are the seats a local medical staff association typically fills. The people the association has named are on <a href="/about/roles/">Our Roles</a>. Seats still waiting on a published name stay [placeholder] below.</p>
     <h2>Board of directors</h2>
     <p>The board gives the association direction, keeps a line open with administration, watches association funds, and reports back to members.</p>
   </div>
@@ -504,24 +514,88 @@ add({
     <p>Support seats keep meetings, projects, and paperwork moving. [placeholder] Which of these seats Chetwynd actually funds is not confirmed.</p>
   </div>
   ${personCards(support)}
-  <blockquote class="pullquote">
-    <p>[placeholder quote] A comment from a partner can be added here later. It will name a real person only with their agreement.</p>
-    <footer>[placeholder], [organization]</footer>
-  </blockquote>`,
+  ${madisonQuote()}`,
 });
 
 add({
   path: "/about/roles/",
   title: "Our Roles",
-  description: "Draft descriptions of officer and support roles for the Chetwynd Medical Staff Association.",
+  description: "The people named to Chetwynd Medical Staff Association seats, in the association's own words. Illustrations are artwork, not clinic photographs.",
   eyebrow: "About Us",
   hero: heroPage("Our Roles", "About Us"),
   sidebar: aboutSidebar("/about/roles/"),
-  plain: strip(roles.map(function (role) { return role.title + " " + role.html; }).join(" ")),
-  main: `<div class="prose"><p>These sketches describe the work, not the person in the seat. Treat them as a draft for this website. [placeholder] Replace them with the association's own terms of reference when those are adopted.</p>
-    ${roles.map(function (role) {
-      return `<section class="role-block" id="${role.id}"><h2>${esc(role.title)}</h2>${role.html}</section>`;
-    }).join("")}
+  plain: "MSA President Dr Michael K Haldorson Rafal Banas Johnson Alakaye Kassy Monique Bron Finkelstein Landon Sayler",
+  main: `<div class="roster">
+    <p class="roster-intro">Written in the association's own voice. Painted pictures on this page are illustrations, not photographs from a shift.</p>
+
+    <article class="roster-card" id="msa-president">
+      <figure class="roster-photo">${rosterPhoto("michael", 859, 1400, "Illustration of Dr Michael K Haldorson as an inquisitor in dark armour, with a stethoscope and a chest plate that reads Inquisitor MD.")}</figure>
+      <div>
+        <p class="roster-role">MSA President</p>
+        <h2>Dr Michael K Haldorson</h2>
+        <p class="roster-cred">Family Doctor and GP Oncologist</p>
+        <p>Old, very tired, and self-described as "a very OK or very average family physician." I guess his largest positive attribute, by far, is that, despite being old, tired, and average, he truly believes that he really tries hard for his patients, his community, and the people of the North East in general. He genuinely wants to see healthcare improve, especially the systems and IT side of things, and really wants to be part of the fabric that makes Chetwynd "the hidden gem of the North" (an actual quote). He is best known for taking on excessively long ER on-call shifts (48 or 60 hours routinely, sometimes more), having an attitude that often makes it hard to tell he's a doctor, getting in trouble for AI cat photos and (?websites?), as well as having a lot of cats and a very kind wife.</p>
+      </div>
+    </article>
+
+    <article class="roster-card" id="rafal-banas">
+      <figure class="roster-photo">${rosterPhoto("rafal", 1024, 1024, "Illustration of Dr Rafal Banas in a white coat and stethoscope, breaking a stack of wooden boards with one hand.")}</figure>
+      <div>
+        <p class="roster-role">MSA Executive</p>
+        <h2>Dr Rafal Banas</h2>
+        <p class="roster-cred">Fellow of the College of Family Physicians</p>
+        <p>Along with Dr Mike and Dr Silva, one of the longest serving physicians in Chetwynd. Competing with Dr Mike for the oldest and most tired, Dr Banas is the primary physician serving the community of Saulteau, with offices both in town and at the lake. Originally from Poland, Dr Banas has an award somewhere for hardest working and most promising new junior doctor to graduate from the Northern Program in his year. He cares a lot, tries hard, and has a big heart. He married a local girl from Chetwynd and hopes to be able to stay here and serve the community.</p>
+      </div>
+    </article>
+
+    <article class="roster-card" id="johnson-alakaye">
+      <figure class="roster-photo">${rosterPhoto("johnson", 1100, 1375, "Illustration of Dr Johnson Alakaye as a doctor-knight with a sword and shield, standing on a giant tuberculosis bacterium.")}</figure>
+      <div>
+        <p class="roster-role">MSA Executive</p>
+        <h2>Dr Johnson Alakaye</h2>
+        <p class="roster-cred">Family Medicine, Infectious Disease</p>
+        <p>Previously a researcher and infectious disease and TB specialist from Africa, Dr John is the best dressed of the MSA executive by far and has the most distinguished career as well. Extremely smart, a caring man with a big heart, he actually wrote parts of the guidelines and protocols still used around the world for treating TB to this very day. His family unfortunately lives far away from him and us in the southern USA because of immigration difficulties, which must be very difficult for him.</p>
+      </div>
+    </article>
+
+    <article class="roster-book" id="kassy">
+      <figure class="roster-photo">${rosterPhoto("kassy-art", 933, 1400, "Illustration of Kassy in gold armour, lightning in one hand and a staff in the other.")}</figure>
+      <div>
+        <p class="roster-role">MSA Coordinator</p>
+        <h2>Ms Kassy M</h2>
+        <p class="roster-cred">Pharmacy</p>
+        <p>Previously in pharmacy in the Philippines before moving to Chetwynd. Kassy is best known for her incredible, witty, charming, and kind heart and personality. She also <strong>COMPETED FOR CHETWYND</strong> in Miss Universe Canada, which we're pretty sure is a first. She has (possibly) too many cats and frequently has to drive her husband to work in Dawson as he is too tired to drive himself there, quite possibly crashing.</p>
+      </div>
+      <figure class="roster-photo">${rosterPhoto("kassy-portrait", 937, 1400, "Pageant portrait of Kassy.")}</figure>
+    </article>
+
+    <article class="roster-card" id="monique">
+      <figure class="roster-photo">${rosterPhoto("monique", 400, 400, "Portrait of Monique J in a bright pink jacket, chin resting on her hand, against a pink background with hearts.")}</figure>
+      <div>
+        <p class="roster-role">Doctors of BC Advisor</p>
+        <h2>Monique J</h2>
+        <p class="roster-cred">Business Systems Analyst</p>
+        <p>A lifelong and close association with the North and with the communities of Fort Nelson and Dawson Creek. Monique served for 16 years as an executive at Shell before moving into the public service in 2015. She has been with Doctors of BC since 2020 and specializes in "senior level management in the implementation of significant and new change and transformation programs, the creation of service-related business models, governance, and global transformation initiatives." She has a master's degree in Systems Thinking.</p>
+      </div>
+    </article>
+
+    <section class="roster-mentions" aria-labelledby="honourable-mentions">
+      <h2 id="honourable-mentions">Honourable mentions</h2>
+      <article class="roster-mention">
+        <p class="roster-role">Deputy Medical Director for the South Peace Region</p>
+        <h3>Dr Bron Finkelstein</h3>
+        <p class="roster-cred">Family Physician, Instructor at UBC, Ultrasound Instructor, Residency Program Coordinator</p>
+        <p>Just an incredible guy and an incredible doctor; I really look up to him. He has made massive improvements in the Chetwynd hospital and our local health system. Where I describe myself as "Try Hard" for my patients and my community, I would describe him as "Does Hard": he really understands how to act, how to talk, and how to push positive change in a way I would love to, but likely never will.</p>
+        <p class="roster-from">From Dr Mike</p>
+      </article>
+      <article class="roster-mention">
+        <p class="roster-role">Chetwynd Hospital, Chief of Staff</p>
+        <h3>Dr Landon Sayler</h3>
+        <p class="roster-cred">Family Physician</p>
+        <p>Landon is just an amazing guy with an amazing down-to-earth attitude, Bron's best friend from when they did medical school together, and all I can say is that we are lucky to have him. An avid hunter and outdoorsman with an amazing sense of humour, and the only guy I know who can wear a man bun and make it look good. Just a phenomenal addition to the team.</p>
+        <p class="roster-from">From Dr Mike</p>
+      </article>
+    </section>
   </div>`,
 });
 
@@ -539,7 +613,7 @@ add({
   </div>`,
 });
 
-const newsTags = ["All", "News", "Payments", "Support", "Onboarding", "Education"];
+const newsTags = ["All", "News", "Onboarding", "Education"];
 add({
   path: "/news/",
   title: "News",
@@ -572,48 +646,6 @@ news.forEach(function (item) {
       <p><a class="more" href="/news/">All news</a></p>
     </article>`,
   });
-});
-
-add({
-  path: "/awards/",
-  title: "Awards",
-  description: "Recognition of Chetwynd medical staff will be listed here after the association confirms it. No awards are posted in this draft.",
-  hero: heroPage("Awards"),
-  sidebar: newsSidebar(),
-  plain: "Awards none posted yet placeholder recognition",
-  main: `<div class="empty-panel">
-    <h2>No awards posted yet</h2>
-    <p>When the association confirms an award or other recognition for someone on the Chetwynd medical staff, it will be listed here. This draft does not include sample names.</p>
-  </div>`,
-});
-
-add({
-  path: "/partners/",
-  title: "Partners",
-  description: "Organizations Chetwynd medical staff commonly work alongside. Active local partnerships still need to be confirmed.",
-  hero: heroPage("Partners"),
-  plain: partners.map(function (group) {
-    return group.group + " " + group.items.map(function (item) { return item.name + " " + strip(item.html); }).join(" ");
-  }).join(" "),
-  sidebar: `<div class="side-card"><h2>On this page</h2><ul class="side-links">
-      ${partners.map(function (group) {
-        return `<li><a href="#${group.id}">${esc(group.group)} partners</a></li>`;
-      }).join("")}
-    </ul></div>${contactCard()}`,
-  main: `<div class="prose"><p>Medical staff in Chetwynd do not work alone. The groups below are the provincial, regional, and community organizations a local association would usually keep in view. Treat the relationship notes as [placeholder] until someone confirms what is actually active.</p></div>
-    ${partners.map(function (group) {
-      return `<section class="prose" id="${group.id}"><h2>${esc(group.group)} partners</h2>
-        ${group.items.map(function (item) {
-          const link = item.href
-            ? `<p><a href="${esc(item.href)}">Visit ${esc(item.name)}</a></p>`
-            : "";
-          return `<article class="partner">
-            <div class="partner-mark" aria-hidden="true">${esc(item.mark)}</div>
-            <div><h3>${esc(item.name)}</h3>${item.html}${link}</div>
-          </article>`;
-        }).join("")}
-      </section>`;
-    }).join("")}`,
 });
 
 const eventTags = ["All", "MSA", "Executive", "Education", "Holiday"];
@@ -669,38 +701,6 @@ events.filter(function (item) { return !item.holiday; }).forEach(function (item)
       <p>Questions can go through the <a href="/contact/">contact form</a>.</p>
     </article>`,
   });
-});
-
-add({
-  path: "/contribute/",
-  title: "Contribute",
-  description: "A place for future contributions to Chetwynd medical staff projects. Online card payments are not active.",
-  hero: heroPage("Contribute"),
-  sidebar: contactCard(),
-  plain: "Contribute interest form no card payment placeholder dues childcare not copied",
-  main: `<div class="prose">
-      <p>Some associations invite members to put money toward a shared local need. Chetwynd has not named that need on this site yet.</p>
-      <p>[placeholder] What contributions would support, suggested amounts, and who issues a receipt are all still open. This page does not take card numbers and does not move any money.</p>
-      <p>If you want to be told when a real option exists, leave your name below. It is a note of interest only.</p>
-    </div>
-    <form class="stack-form" name="contribute-interest" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="contribute-interest">
-      ${honeypot()}
-      <label for="contrib-name">Name <span class="req">*</span></label>
-      <input id="contrib-name" name="name" required autocomplete="name">
-      <label for="contrib-email">Email <span class="req">*</span></label>
-      <input id="contrib-email" name="email" type="email" required autocomplete="email">
-      <fieldset>
-        <legend>Amount you might consider later</legend>
-        ${["$25", "$50", "$100", "Other / not sure"].map(function (amount, index) {
-          return `<label class="choice"><input type="radio" name="amount" value="${esc(amount)}"${index === 3 ? " checked" : ""}> ${esc(amount)}</label>`;
-        }).join("")}
-      </fieldset>
-      <label for="contrib-note">Note</label>
-      <textarea id="contrib-note" name="note"></textarea>
-      <p class="form-note">Sending this form does not pay anything. Please do not include card numbers or patient information.</p>
-      <button class="btn" type="submit">Send interest</button>
-    </form>`,
 });
 
 add({

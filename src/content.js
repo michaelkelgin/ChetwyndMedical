@@ -8,30 +8,8 @@ const news = [
     tags: ["News"],
     html: `
       <p>This website is the first public version of chetwyndmedical.ca. It gives facility-based physicians and medical staff in Chetwynd a shared place for announcements, meetings, and a way to reach the association.</p>
-      <p>Leadership names, a direct phone line, a mailing address, member sign-in, and online payments are not filled in yet. Where a fact is still unknown, the page says [placeholder] instead of guessing.</p>
+      <p>A direct phone line and a mailing address are not filled in yet. Where a fact is still unknown, the page says [placeholder] instead of guessing.</p>
       <p>People looking for medical care should use the Chetwynd Hospital and Health Centre, not this website. The association does not book appointments.</p>
-    `,
-  },
-  {
-    slug: "member-payments-not-open-yet",
-    title: "Member payments are not open on this site yet",
-    date: "2026-10-08",
-    tags: ["Payments", "News"],
-    html: `
-      <p>Some medical staff associations collect dues or accept contributions online. That is not switched on here.</p>
-      <p>[placeholder] The dues amount, what the money would support, and which payment service would be used still have to be decided and then published.</p>
-      <p>Until those details exist, use the contact form. Do not send card numbers by email or through this website.</p>
-    `,
-  },
-  {
-    slug: "peer-support-planning-note",
-    title: "Peer support for local physicians is still a planning note",
-    date: "2026-09-15",
-    tags: ["Support"],
-    html: `
-      <p>Physicians in other communities sometimes have a confidential way to talk with a trained peer. Chetwynd does not yet have that pathway described on this site.</p>
-      <p>[placeholder] Referral steps, hours, and a coordinator will be added only after the association confirms them. Nothing on this page is a working referral line.</p>
-      <p>If someone needs urgent help, call emergency services or go to the Chetwynd Hospital and Health Centre emergency department, which Northern Health lists as open 24 hours. Do not wait on a program that is not posted yet.</p>
     `,
   },
   {
