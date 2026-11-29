@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { news, events, board, support, roles, partners, photos } = require("../src/content");
+const { renderTown } = require("../src/town-pages");
 
 const root = path.join(__dirname, "..");
 const dist = path.join(root, "dist");
@@ -25,6 +26,9 @@ const nav = [
       ["Job Postings", "/about/job-postings/"],
     ],
   },
+  { label: "Careers", href: "/careers/" },
+  { label: "Our People", href: "/our-people/" },
+  { label: "Community", href: "/community/" },
   { label: "News", href: "/news/" },
   { label: "Awards", href: "/awards/" },
   { label: "Partners", href: "/partners/" },
@@ -37,6 +41,9 @@ const nav = [
 const footerLeft = [
   ["Home", "/"],
   ["About Us", "/about/"],
+  ["Careers", "/careers/"],
+  ["Our People", "/our-people/"],
+  ["Community", "/community/"],
   ["Our Purpose", "/about/purpose/"],
   ["Our Team", "/about/team/"],
   ["Our Roles", "/about/roles/"],
@@ -190,7 +197,7 @@ function footer() {
       <div class="legal">
         <div>
           <p>&copy; Chetwynd Medical Staff Association</p>
-          <p>First public version of chetwyndmedical.ca. Items marked [placeholder] are waiting on confirmed details.</p>
+          <p>First public version of chetwyndmedical.ca. Items marked [placeholder] or [TO CONFIRM] are waiting on confirmed details.</p>
           <p><a href="/credits/">Image credits</a></p>
         </div>
         <p>Chetwynd medical staff work on land that Northern Health describes as the traditional territory of the Treaty 8 Nations. The association's own acknowledgement, written with local Nations, is still to come. [placeholder]</p>
@@ -272,6 +279,7 @@ function layout(opts) {
   <hr class="rule">
   <main id="main">
     <div class="wrap">
+      ${opts.lead || ""}
       <div class="layout${opts.solo ? " layout-solo" : ""}">
         <div class="main-col">${opts.main}</div>
         ${opts.sidebar ? `<aside class="sidebar${opts.sidebarFirst ? " sidebar-first" : ""}">${opts.sidebar}</aside>` : ""}
@@ -393,6 +401,7 @@ function honeypot() {
 }
 
 const pages = [];
+const town = renderTown(esc);
 
 function add(opts) {
   pages.push({
@@ -410,6 +419,7 @@ add({
   description: "Public site for the Chetwynd Medical Staff Association in Chetwynd, British Columbia. News, a sample calendar, and a contact form. Care is through the Chetwynd Hospital and Health Centre.",
   plain: "Chetwynd Medical Staff Association home news calendar contact hospital",
   hero: heroHome(),
+  lead: town.homeLead,
   main: `<h2 class="section-link"><a href="/news/">Recent News +</a></h2>
     <ul class="news-list">${news.slice(0, 3).map(newsCard).join("")}</ul>
     <p class="see-more"><a class="more" href="/news/">See more news articles +</a></p>`,
@@ -777,16 +787,19 @@ add({
 add({
   path: "/credits/",
   title: "Image credits",
-  description: "Generic photographs used on this site come from Unsplash. They are not pictures of Chetwynd staff or the Chetwynd hospital.",
+  description: "Stock photographs on this site are from Unsplash. Community-page photographs are from Wikimedia Commons. They are not pictures of Chetwynd staff or patients.",
   hero: heroPage("Image credits"),
   solo: true,
   plain: "Unsplash image credits Lato font SIL Open Font License",
   main: `<div class="prose">
-      <p>The crest in the header and footer is the Chetwynd Medical Staff Association logo. A high-resolution copy is kept with the site files. The other photographs are generic stock images. They do not show Chetwynd physicians, the Chetwynd Hospital and Health Centre, or local events.</p>
-      <p>Photographs are from Unsplash and are used under the <a href="https://unsplash.com/license">Unsplash License</a>.</p>
+      <p>The crest in the header and footer is the Chetwynd Medical Staff Association logo. A high-resolution copy is kept with the site files. The older page photographs are generic stock images. They do not show Chetwynd physicians, the Chetwynd Hospital and Health Centre, or local events.</p>
+      <p>Those stock photographs are from Unsplash and are used under the <a href="https://unsplash.com/license">Unsplash License</a>.</p>
       <ul>${photos.map(function (photo) {
         return `<li>${esc(photo.caption)}. <a href="${esc(photo.href)}">Source image</a>.</li>`;
       }).join("")}</ul>
+      <h2>Community page photographs</h2>
+      <p>These are openly licensed photographs of the town and nearby places. They are not staff portraits.</p>
+      <ul>${town.creditItems}</ul>
       <p>The text is set in Lato, licensed under the SIL Open Font License. A copy of that license is stored with the font files in this project.</p>
     </div>`,
 });
@@ -804,6 +817,8 @@ add({
     <p><a class="btn" href="/">Back to the home page</a></p>
   </div>`,
 });
+
+town.pages.forEach(function (page) { add(page); });
 
 const notFound = layout({
   path: "/404.html",
@@ -865,7 +880,8 @@ function check() {
   const errors = [];
   const known = new Set(pages.map(function (page) { return page.path; }));
   known.add("/");
-  const banned = [/prince george/i, /pgmedstaff/i, /feuhnbc/i, /uhnbc/i, /lheidli/i, /oneaftereight/i, /richard the brave/i];
+  // Place names such as Prince George are allowed. These patterns block a cloned medical-staff site.
+  const banned = [/prince george medical staff/i, /pgmedstaff/i, /feuhnbc/i, /uhnbc/i, /lheidli/i, /oneaftereight/i, /richard the brave/i];
   const email = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
   pages.forEach(function (page) {
     banned.forEach(function (pattern) {

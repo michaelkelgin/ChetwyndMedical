@@ -186,4 +186,34 @@
     const initial = new URLSearchParams(window.location.search).get("q");
     if (initial) searchBox.value = initial;
   }
+
+  document.querySelectorAll("[data-yt-src]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const src = button.getAttribute("data-yt-src");
+      const slot = button.closest(".yt-slot");
+      if (!src || !slot) return;
+      const frame = document.createElement("iframe");
+      frame.className = "yt-frame";
+      frame.src = src + (src.indexOf("?") === -1 ? "?" : "&") + "autoplay=1";
+      frame.title = button.getAttribute("data-yt-title") || "Video";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.loading = "lazy";
+      slot.replaceChildren(frame);
+      frame.focus();
+    });
+  });
+
+  const communityList = document.querySelector("[data-community-events]");
+  if (communityList) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    communityList.querySelectorAll("[data-date]").forEach(function (row) {
+      const when = new Date(row.getAttribute("data-date") + "T00:00:00");
+      if (when < today) row.hidden = true;
+    });
+    const empty = document.querySelector("[data-community-empty]");
+    const any = communityList.querySelector("[data-date]:not([hidden])");
+    if (empty) empty.hidden = !!any;
+  }
 })();
