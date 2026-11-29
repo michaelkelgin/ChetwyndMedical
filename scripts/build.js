@@ -24,7 +24,6 @@ const nav = [
     children: [
       ["Mission and Goals", "/about/mission-and-goals/"],
       ["Our Team", "/about/team/"],
-      ["Our Roles", "/about/roles/"],
       ["Job Postings", "/about/job-postings/"],
     ],
   },
@@ -45,7 +44,7 @@ const footerLeft = [
   ["Community", "/community/"],
   ["Mission and Goals", "/about/mission-and-goals/"],
   ["Our Team", "/about/team/"],
-  ["Our Roles", "/about/roles/"],
+  ["Our People", "/our-people/"],
 ];
 const footerRight = [
   ["News", "/news/"],
@@ -193,10 +192,10 @@ function footer() {
       <div class="legal">
         <div>
           <p>&copy; Chetwynd Medical Staff Association</p>
-          <p>First public version of chetwyndmedical.ca. Items marked [placeholder] or [TO CONFIRM] are waiting on confirmed details.</p>
+          <p>First public version of chetwyndmedical.ca. If we don't know a detail, we say so, or we mark it [TO CONFIRM].</p>
           <p><a href="/credits/">Image credits</a></p>
         </div>
-        <p>Chetwynd medical staff work on land that Northern Health describes as the traditional territory of the Treaty 8 Nations. The association's own acknowledgement, written with local Nations, is still to come. [placeholder]</p>
+        <p>We work on land that Northern Health describes as the traditional territory of the Treaty 8 Nations. Our own acknowledgement, written with local Nations, isn't ready yet.</p>
       </div>
     </div>
   </footer>`;
@@ -222,7 +221,7 @@ function heroHome() {
     <div class="hero-slides">${heroPicture("highway")}</div>
     <div class="hero-shade"></div>
     <div class="wrap hero-inner">
-      <h1>We're the local voice for physicians who work in Chetwynd's hospital. We show up, say what needs saying about care here, and sit down with the health authority when it counts.</h1>
+      <h1>We live in this valley, and we work at the hospital. This site is us. We want care in Chetwynd to be better, and we're on the same side as the neighbours who do too.</h1>
       ${heroCredit("highway")}
     </div>
   </section>`;
@@ -361,7 +360,7 @@ function contactCard() {
   return `<div class="side-card">
     <h2>Contact</h2>
     <p>Email ${emailLink()}</p>
-    <p>Phone and mailing address: [placeholder]</p>
+    <p>Phone and mailing address aren't listed here yet.</p>
     <a class="btn" href="/contact/">Contact form</a>
   </div>`;
 }
@@ -370,7 +369,7 @@ function careCallout() {
   return `<section class="care-band">
     <h2>Finding care in Chetwynd</h2>
     <p>This website is for the medical staff association. It does not book appointments, and it is not the place to send personal health information.</p>
-    <p>For urgent care, call 9-1-1 or go to the emergency department. Northern Health publishes the Chetwynd Hospital and Health Centre at 5500 Hospital Road, Chetwynd, BC V0C 1J0. The hospital phone listed by Northern Health is 250-788-2236, and the emergency department is open 24 hours.</p>
+    <p>If you need care tonight, call 9-1-1 or go to the emergency department. Northern Health lists the Chetwynd Hospital and Health Centre at 5500 Hospital Road, Chetwynd, BC V0C 1J0, phone 250-788-2236, open 24 hours.</p>
     <p><a href="https://www.northernhealth.ca/find-a-facility/hospitals/chetwynd-hospital-and-health-centre">Northern Health facility page</a></p>
   </section>`;
 }
@@ -381,7 +380,7 @@ function personCards(list) {
       <div class="avatar" aria-hidden="true">${esc(person[2])}</div>
       <h3>[placeholder]</h3>
       <p class="role">${esc(person[1])}</p>
-      <a class="more" href="/about/roles/">More +</a>
+      <a class="more" href="/our-people/">More +</a>
     </li>`;
   }).join("")}</ul>`;
 }
@@ -528,14 +527,14 @@ add({
       <p>A leaner health bureaucracy, and more say here in Chetwynd over how care is actually run.</p>
       <span class="more">More +</span>
     </a>
-    <a class="info-card" href="/about/team/">
-      <h2>Our Team</h2>
-      <p>The seats are listed here. People the association has named are on Our Roles.</p>
+    <a class="info-card" href="/our-people/">
+      <h2>Our People</h2>
+      <p>The doctors and staff we can name, in our own words. Come say hello.</p>
       <span class="more">More +</span>
     </a>
-    <a class="info-card" href="/about/roles/">
-      <h2>Our Roles</h2>
-      <p>The people in the named seats, in the association's own voice.</p>
+    <a class="info-card" href="/about/team/">
+      <h2>Our Team</h2>
+      <p>A short note on how we sit together. The faces are on Our People.</p>
       <span class="more">More +</span>
     </a>
     <a class="info-card" href="/about/job-postings/">
@@ -563,7 +562,7 @@ add({
       <li>Bring back ways of governing that have already worked for a very long time.</li>
       <li>Put forward views that might otherwise be missed, and meet health authority leaders often enough that the conversation is real.</li>
     </ol>
-    <p>This page is not the constitution. [placeholder] The association's own rules will be linked here when they are ready to share.</p>
+    <p>Our own written rules aren't on this page yet. When they are, we'll link them.</p>
     ${madisonQuote()}
   </div>`,
 });
@@ -571,33 +570,16 @@ add({
 add({
   path: "/about/team/",
   title: "Our Team",
-  description: "Board and support seats for the Chetwynd Medical Staff Association. Names are placeholders until they are confirmed.",
+  description: "How the Chetwynd medical staff sit together. The people we can name are on Our People.",
   eyebrow: "About Us",
   hero: heroPage("Our Team", "About Us", "hall"),
   sidebar: aboutSidebar("/about/team/"),
-  plain: "Team board president treasurer physician lead administrator placeholder names",
+  plain: "Our team Chetwynd hospital people named on Our People",
   main: `<div class="prose">
-    <p>These are the seats. The people we have named are on <a href="/about/roles/">Our Roles</a>. A seat still waiting on a name says [placeholder].</p>
-    <h2>Board of directors</h2>
-    <p>The board gives the association direction, keeps a line open with administration, watches association funds, and reports back to members.</p>
-  </div>
-  ${personCards(board)}
-  <div class="prose"><h2>Support seats</h2>
-    <p>Support seats keep meetings, projects, and paperwork moving. [placeholder] Which of these seats Chetwynd actually funds is not confirmed.</p>
-  </div>
-  ${personCards(support)}
-  ${madisonQuote()}`,
-});
-
-add({
-  path: "/about/roles/",
-  title: "Our Roles",
-  description: "The people named to Chetwynd Medical Staff Association seats, in the association's own words. Illustrations are artwork, not clinic photographs.",
-  eyebrow: "About Us",
-  hero: heroPage("Our Roles", "About Us", "welcome"),
-  sidebar: aboutSidebar("/about/roles/"),
-  plain: bios.profiles.map(function (person) { return (person.name || bios.moniqueName) + " " + person.text; }).join(" ") + " " + bios.mentions.map(function (person) { return person.name + " " + person.text; }).join(" "),
-  main: renderBios(),
+    <p>We're a small group in a small hospital town. You might see us at the rink, in the grocery line, or on a long night in emergency. The people we can put a name to are on <a href="/our-people/">Our People</a>.</p>
+    <p>A few seats aren't named here yet. We'd rather leave them blank than invent someone.</p>
+    ${madisonQuote()}
+  </div>`,
 });
 
 add({
@@ -610,7 +592,7 @@ add({
   plain: "Job postings none at this time placeholder",
   main: `<div class="empty-panel">
     <h2>No postings right now</h2>
-    <p>Nothing from the association is posted here right now. [placeholder] When there is a real posting, it will show up on this page.</p>
+    <p>We don't have an association job posted here right now. When we do, it will show up on this page.</p>
   </div>`,
 });
 
@@ -679,7 +661,7 @@ add({
     <div class="side-card">
       ${monthGrid(2026, 10)}${monthGrid(2026, 11)}${monthGrid(2026, 12)}${monthGrid(2027, 1)}
     </div>`,
-  main: `<div class="prose"><p>This is a sample calendar, so the page has a shape for the real one later. The statutory holidays are real. Anything marked [placeholder] is not an official notice.</p></div>
+  main: `<div class="prose"><p>We took the made-up meetings off this calendar. What's left are the statutory holidays, which are real. Local events we can actually point to live on <a href="/community/#local-calendar">About Our Community</a>.</p></div>
     <div data-event-list>${events.map(eventRow).join("")}</div>
     <p data-event-empty hidden>No sample events match those filters.</p>`,
 });
@@ -712,8 +694,8 @@ add({
   sidebar: `<div class="side-card">
       <h2>Association</h2>
       <p>Email: ${emailLink()}</p>
-      <p>Phone: [placeholder]</p>
-      <p>Mailing address: [placeholder]</p>
+      <p>Phone: not listed here yet</p>
+      <p>Mailing address: not listed here yet</p>
     </div>
     <div class="side-card">
       <h2>Health centre</h2>
@@ -724,7 +706,7 @@ add({
     </div>`,
   plain: "Contact Admin@chetwyndmedical.ca form phone mailing address placeholder Chetwynd Hospital and Health Centre 5500 Hospital Road 250-788-2236",
   main: `<div class="prose">
-      <p>Write to ${emailLink()}, or use the form. A star means we need that field. The association's phone and mailing address are still [placeholder].</p>
+      <p>Write to ${emailLink()}, or use the form. A star means we need that field. We don't have a public phone or mailing address on this site yet.</p>
     </div>
     <form class="stack-form" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="contact">
@@ -802,7 +784,7 @@ add({
       <h2>Community page photographs</h2>
       <p>These are the same kind of openly licensed pictures, shown in the body of the community page. They are not staff portraits.</p>
       <ul>${town.creditItems}</ul>
-      <p>The pictures on Our Roles were supplied for the association. Where the alt text says illustration, the picture is artwork, not a photograph from a shift.</p>
+      <p>The pictures on Our People were supplied by us. Where the alt text says illustration, it is artwork, not a photo from a shift.</p>
       <p>The text is set in Lato, licensed under the SIL Open Font License. A copy of that license is stored with the font files in this project.</p>
     </div>`,
 });
@@ -815,13 +797,24 @@ add({
   solo: true,
   plain: "Thank you form submitted",
   main: `<div class="prose">
-    <p>Your message is in the form inbox for this website. If a reply address was included, someone will write back once the association is monitoring that inbox. [placeholder] Please do not count on a timeline yet.</p>
+    <p>Your message is in the inbox for this website. If you left an address, someone will write back once we're watching that inbox. Don't count on a timeline yet.</p>
     <p>If you need medical care, this form is the wrong place. Use the Chetwynd Hospital and Health Centre or call 9-1-1.</p>
     <p><a class="btn" href="/">Back to the home page</a></p>
   </div>`,
 });
 
-town.pages.forEach(function (page) { add(page); });
+town.pages.forEach(function (page) {
+  if (page.path === "/our-people/") {
+    page.main = page.main.replace("<!--BIOS-->", `<section class="town-section" aria-labelledby="the-people"><h2 id="the-people">The people</h2>${renderBios()}</section>`);
+    page.plain += " " + bios.profiles.map(function (person) {
+      return (person.name || bios[person.nameKey] || "") + " " + person.text;
+    }).join(" ") + " " + bios.mentions.map(function (person) {
+      return person.name + " " + person.text;
+    }).join(" ");
+    page.description = "The Chetwynd medical staff you can meet here, in our own words, plus one video ready to play.";
+  }
+  add(page);
+});
 
 const notFound = layout({
   path: "/404.html",

@@ -60,7 +60,7 @@
     });
     if (!upcoming.querySelector(".event-row")) {
       const note = document.createElement("p");
-      note.textContent = "No upcoming items are left in this sample calendar. [placeholder]";
+      note.textContent = "No dated items are left on this list.";
       upcoming.appendChild(note);
     }
   }

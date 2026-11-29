@@ -35,6 +35,18 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/about/roles"
+  to = "/our-people/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about/roles/"
+  to = "/our-people/"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/assets/*"
   [headers.values]

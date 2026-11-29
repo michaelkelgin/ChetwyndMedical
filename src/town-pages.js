@@ -120,7 +120,7 @@ function renderTown(esc) {
   </section>`;
 
   const careersMain = `<div class="town">
-    <p class="town-lead">The offers below are the ones Northern Health and the Province had in public on ${CHECKED}. They change. If a figure is not on the linked page, it is marked <span class="town-mark">[TO CONFIRM]</span> instead of guessed. This page does not book care, and it is not a place to send patient information.</p>
+    <p class="town-lead">Thinking of moving here? These are the offers Northern Health and the Province had in public on ${CHECKED}. They change. If a number isn't on the linked page, we mark it <span class="town-mark">[TO CONFIRM]</span> instead of guessing. This page doesn't book appointments, and it isn't the place for a patient's story.</p>
     <div class="town-cta-row">
       ${cta("https://physicianjobs.northernhealth.ca/ViewJobPosting/192", "Chetwynd family-medicine posting")}
       ${cta("https://physicianjobs.northernhealth.ca/", "All Northern Health physician jobs")}
@@ -430,10 +430,12 @@ function renderTown(esc) {
   </div>`;
 
   const peopleMain = `<div class="town">
+    <p class="town-lead">We're the people who work in this hospital and live in this town. One story is ready to play. The rest of the titles are waiting on a video or a recording.</p>
     ${featured ? videoSlot(featured) : ""}
+    <!--BIOS-->
     <section class="town-section" aria-labelledby="more-stories">
       <h2 id="more-stories">More stories, when they are ready</h2>
-      <p>These titles are waiting on a video or an audio file. Coming soon. No names beyond the titles, and no biographies, until the association supplies them.</p>
+      <p>Coming soon. We won't invent a biography to fill the gap.</p>
       <ul class="town-card-grid">
         ${rest.map(function (item) {
           return `<li>${videoSlot(item)}</li>`;
@@ -467,7 +469,7 @@ function renderTown(esc) {
         path: "/our-people/",
         title: "Our People",
         description: "Videos and audio from Chetwynd medical staff. Emmanuel the Pius is ready to play. The other titles are coming soon, with no biographies yet.",
-        kicker: "Press play on the one story that is ready. The rest are titles, waiting.",
+        kicker: "We live here. Press play, then scroll down and meet us.",
         heroTitle: "Our people",
         main: peopleMain,
         plain: peopleVideos.videos.map(function (item) { return item.title + " " + item.caption; }).join(" "),
