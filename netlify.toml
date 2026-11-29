@@ -23,6 +23,18 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
+[[redirects]]
+  from = "/about/purpose"
+  to = "/about/mission-and-goals/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about/purpose/"
+  to = "/about/mission-and-goals/"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/assets/*"
   [headers.values]

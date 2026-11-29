@@ -1,6 +1,8 @@
 const fs = require("fs");
 const path = require("path");
-const { news, events, board, support, photos } = require("../src/content");
+const { news, events, board, support } = require("../src/content");
+const bios = require("../src/data/bios");
+const banners = require("../src/data/banners");
 const { renderTown } = require("../src/town-pages");
 
 const root = path.join(__dirname, "..");
@@ -20,7 +22,7 @@ const nav = [
     label: "About Us",
     href: "/about/",
     children: [
-      ["Our Purpose", "/about/purpose/"],
+      ["Mission and Goals", "/about/mission-and-goals/"],
       ["Our Team", "/about/team/"],
       ["Our Roles", "/about/roles/"],
       ["Job Postings", "/about/job-postings/"],
@@ -41,7 +43,7 @@ const footerLeft = [
   ["Careers", "/careers/"],
   ["Our People", "/our-people/"],
   ["Community", "/community/"],
-  ["Our Purpose", "/about/purpose/"],
+  ["Mission and Goals", "/about/mission-and-goals/"],
   ["Our Team", "/about/team/"],
   ["Our Roles", "/about/roles/"],
 ];
@@ -166,7 +168,7 @@ function footer() {
     }).join("")}</ul>`;
   }
   return `<footer class="site-footer">
-    <img class="footer-bg" src="/assets/images/footer-trees.jpg" alt="">
+      <img class="footer-bg" src="/assets/images/banners/pine.jpg" alt="">
     <div class="wrap">
       <div class="footer-grid">
         <div>
@@ -200,26 +202,41 @@ function footer() {
   </footer>`;
 }
 
+function heroCredit(key) {
+  const photo = banners[key];
+  if (!photo) return "";
+  return `<p class="hero-credit">${esc(photo.alt)} Photo by <a href="${esc(photo.file)}">${esc(photo.author)}</a>, <a href="${esc(photo.license.href)}">${esc(photo.license.name)}</a>.</p>`;
+}
+
+function heroPicture(key) {
+  const photo = banners[key];
+  const alt = photo ? photo.alt : "";
+  return `<picture>
+      <source srcset="/assets/images/banners/${key}.webp" type="image/webp">
+      <img src="/assets/images/banners/${key}.jpg" alt="${esc(alt)}">
+    </picture>`;
+}
+
 function heroHome() {
-  const slides = ["hero-hospital.jpg", "hero-clinic.jpg", "hero-forest.jpg", "hero-hills.jpg"].map(function (file) {
-    return `<img src="/assets/images/${file}" alt="">`;
-  }).join("");
   return `<section class="hero" aria-label="Introduction">
-    <div class="hero-slides">${slides}</div>
+    <div class="hero-slides">${heroPicture("highway")}</div>
     <div class="hero-shade"></div>
     <div class="wrap hero-inner">
-      <h1>The Chetwynd Medical Staff Association is the local voice for facility-based physicians in Chetwynd. It exists so medical staff can stay engaged, raise what affects care here, and speak with health authority leaders in a clear, shared way.</h1>
+      <h1>We're the local voice for physicians who work in Chetwynd's hospital. We show up, say what needs saying about care here, and sit down with the health authority when it counts.</h1>
+      ${heroCredit("highway")}
     </div>
   </section>`;
 }
 
-function heroPage(title, eyebrow) {
+function heroPage(title, eyebrow, key) {
+  const photoKey = key || "highway";
   return `<section class="hero hero-page">
-    <div class="hero-slides"><img src="/assets/images/banner-care.jpg" alt=""></div>
+    <div class="hero-slides">${heroPicture(photoKey)}</div>
     <div class="hero-shade"></div>
     <div class="wrap hero-inner">
       ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ""}
       <h1>${esc(title)}</h1>
+      ${heroCredit(photoKey)}
     </div>
   </section>`;
 }
@@ -231,7 +248,7 @@ function layout(opts) {
     ? "Chetwynd Medical Staff Association | Home"
     : opts.title + " | Chetwynd Medical Staff Association";
   const canonical = SITE + (path === "/" ? "/" : path);
-  const image = SITE + "/assets/images/og.jpg";
+  const image = SITE + "/assets/images/banners/highway.jpg";
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -388,6 +405,55 @@ function rosterPhoto(base, width, height, alt) {
     </picture>`;
 }
 
+function renderBios() {
+  const nameOf = function (person) {
+    return person.nameKey ? bios[person.nameKey] : person.name;
+  };
+  const cards = bios.profiles.map(function (person) {
+    const name = nameOf(person);
+    const text = esc(person.text).replace("FOR CHETWYND", "<strong>FOR CHETWYND</strong>");
+    if (person.layout === "book") {
+      return `<article class="roster-book" id="${esc(person.id)}">
+        <figure class="roster-photo">${rosterPhoto(person.images[0].image, person.images[0].width, person.images[0].height, person.images[0].alt)}</figure>
+        <div>
+          <p class="roster-role">${esc(person.role)}</p>
+          <h2>${esc(name)}</h2>
+          <p class="roster-cred">${esc(person.cred)}</p>
+          <p>${text}</p>
+        </div>
+        <figure class="roster-photo">${rosterPhoto(person.images[1].image, person.images[1].width, person.images[1].height, person.images[1].alt)}</figure>
+      </article>`;
+    }
+    const alt = person.alt.replace("{name}", name);
+    return `<article class="roster-card" id="${esc(person.id)}">
+      <figure class="roster-photo">${rosterPhoto(person.image, person.width, person.height, alt)}</figure>
+      <div>
+        <p class="roster-role">${esc(person.role)}</p>
+        <h2>${esc(name)}</h2>
+        <p class="roster-cred">${esc(person.cred)}</p>
+        <p>${text}</p>
+      </div>
+    </article>`;
+  }).join("");
+  const mentions = bios.mentions.map(function (person) {
+    return `<article class="roster-mention">
+      <p class="roster-role">${esc(person.role)}</p>
+      <h3>${esc(person.name)}</h3>
+      <p class="roster-cred">${esc(person.cred)}</p>
+      <p>${esc(person.text)}</p>
+      <p class="roster-from">${esc(person.from)}</p>
+    </article>`;
+  }).join("");
+  return `<div class="roster">
+    <p class="roster-intro">In our own words. The painted pictures are illustrations, not photos from a shift.</p>
+    ${cards}
+    <section class="roster-mentions" aria-labelledby="honourable-mentions">
+      <h2 id="honourable-mentions">Honourable mentions</h2>
+      ${mentions}
+    </section>
+  </div>`;
+}
+
 function monthGrid(year, month) {
   const firstDow = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
   const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
@@ -447,13 +513,13 @@ add({
   title: "About Us",
   description: "What the Chetwynd Medical Staff Association is for: purpose, open seats on the team, roles, and job postings.",
   eyebrow: "About Us",
-  hero: heroPage("About Us"),
+  hero: heroPage("About Us", "", "townsite"),
   sidebar: aboutSidebar("/about/"),
   plain: "About the Chetwynd Medical Staff Association purpose team roles job postings",
   main: `<div class="card-grid two">
-    <a class="info-card" href="/about/purpose/">
-      <h2>Our Purpose</h2>
-      <p>Facility-based physicians in Chetwynd need a local structure that can raise shared concerns and sit down with health authority leaders.</p>
+    <a class="info-card" href="/about/mission-and-goals/">
+      <h2>Mission and Goals</h2>
+      <p>A leaner health bureaucracy, and more say here in Chetwynd over how care is actually run.</p>
       <span class="more">More +</span>
     </a>
     <a class="info-card" href="/about/team/">
@@ -475,23 +541,23 @@ add({
 });
 
 add({
-  path: "/about/purpose/",
-  title: "Our Purpose",
-  description: "Why a local medical staff association exists for facility-based physicians working in Chetwynd.",
+  path: "/about/mission-and-goals/",
+  title: "Mission and Goals",
+  description: "The Chetwynd Medical Staff Association pushes for a leaner B.C. health bureaucracy and more local say over care in Chetwynd.",
   eyebrow: "About Us",
-  hero: heroPage("Our Purpose", "About Us"),
-  sidebar: aboutSidebar("/about/purpose/"),
-  plain: "Purpose of the medical staff association engagement health authority patient care Treaty 8",
+  hero: heroPage("Mission and Goals", "About Us", "baldy"),
+  sidebar: aboutSidebar("/about/mission-and-goals/"),
+  plain: "Mission leaner bureaucracy local control Chetwynd hospital practical cost-effective governance Madison",
   main: `<div class="prose">
-    <p>The Chetwynd Medical Staff Association is the local representative body for physicians who practise in health authority facilities in Chetwynd, including the Chetwynd Hospital and Health Centre.</p>
-    <p>Across British Columbia, facility-based physicians are expected to have a local medical staff structure. Health authorities are asked to support that structure so physicians can take part in decisions that affect their work and their patients. In everyday terms, that means the association should help members:</p>
+    <p>We use whatever influence we have to advocate for a leaner BC healthcare bureaucracy, and for more (or at least some) local control over how healthcare is run in our own hospitals and communities, rather than by central planners far away. We push for practical, cost-effective changes to BC healthcare, drawing on governance ideas that have worked for hundreds, even thousands, of years but seem to have been forgotten early in the 21st century.</p>
     <ol class="aims">
-      <li>Put forward views that might otherwise be missed.</li>
-      <li>Contribute to plans and projects that change how physicians work.</li>
-      <li>Focus attention on issues that matter for physicians and for patient care.</li>
-      <li>Meet health authority leaders, including physicians in formal leadership roles, often enough for the conversation to be real.</li>
+      <li>Push for a leaner B.C. health bureaucracy.</li>
+      <li>Ask for more local say, or at least some, over how care is run in our own hospital and community.</li>
+      <li>Argue for changes that are practical and cost-effective.</li>
+      <li>Bring back ways of governing that have already worked for a very long time.</li>
+      <li>Put forward views that might otherwise be missed, and meet health authority leaders often enough that the conversation is real.</li>
     </ol>
-    <p>This page is a plain summary for the website. It is not a copy of a memorandum, and it does not replace the association's own constitution. [placeholder] Link that document here when it is ready to share.</p>
+    <p>This page is not the constitution. [placeholder] The association's own rules will be linked here when they are ready to share.</p>
     ${madisonQuote()}
   </div>`,
 });
@@ -501,11 +567,11 @@ add({
   title: "Our Team",
   description: "Board and support seats for the Chetwynd Medical Staff Association. Names are placeholders until they are confirmed.",
   eyebrow: "About Us",
-  hero: heroPage("Our Team", "About Us"),
+  hero: heroPage("Our Team", "About Us", "hall"),
   sidebar: aboutSidebar("/about/team/"),
   plain: "Team board president treasurer physician lead administrator placeholder names",
   main: `<div class="prose">
-    <p>These are the seats a local medical staff association typically fills. The people the association has named are on <a href="/about/roles/">Our Roles</a>. Seats still waiting on a published name stay [placeholder] below.</p>
+    <p>These are the seats. The people we have named are on <a href="/about/roles/">Our Roles</a>. A seat still waiting on a name says [placeholder].</p>
     <h2>Board of directors</h2>
     <p>The board gives the association direction, keeps a line open with administration, watches association funds, and reports back to members.</p>
   </div>
@@ -522,81 +588,10 @@ add({
   title: "Our Roles",
   description: "The people named to Chetwynd Medical Staff Association seats, in the association's own words. Illustrations are artwork, not clinic photographs.",
   eyebrow: "About Us",
-  hero: heroPage("Our Roles", "About Us"),
+  hero: heroPage("Our Roles", "About Us", "welcome"),
   sidebar: aboutSidebar("/about/roles/"),
-  plain: "MSA President Dr Michael K Haldorson Rafal Banas Johnson Alakaye Kassy Monique Bron Finkelstein Landon Sayler",
-  main: `<div class="roster">
-    <p class="roster-intro">Written in the association's own voice. Painted pictures on this page are illustrations, not photographs from a shift.</p>
-
-    <article class="roster-card" id="msa-president">
-      <figure class="roster-photo">${rosterPhoto("michael", 859, 1400, "Illustration of Dr Michael K Haldorson as an inquisitor in dark armour, with a stethoscope and a chest plate that reads Inquisitor MD.")}</figure>
-      <div>
-        <p class="roster-role">MSA President</p>
-        <h2>Dr Michael K Haldorson</h2>
-        <p class="roster-cred">Family Doctor and GP Oncologist</p>
-        <p>Old, very tired, and self-described as "a very OK or very average family physician." I guess his largest positive attribute, by far, is that, despite being old, tired, and average, he truly believes that he really tries hard for his patients, his community, and the people of the North East in general. He genuinely wants to see healthcare improve, especially the systems and IT side of things, and really wants to be part of the fabric that makes Chetwynd "the hidden gem of the North" (an actual quote). He is best known for taking on excessively long ER on-call shifts (48 or 60 hours routinely, sometimes more), having an attitude that often makes it hard to tell he's a doctor, getting in trouble for AI cat photos and (?websites?), as well as having a lot of cats and a very kind wife.</p>
-      </div>
-    </article>
-
-    <article class="roster-card" id="rafal-banas">
-      <figure class="roster-photo">${rosterPhoto("rafal", 1024, 1024, "Illustration of Dr Rafal Banas in a white coat and stethoscope, breaking a stack of wooden boards with one hand.")}</figure>
-      <div>
-        <p class="roster-role">MSA Executive</p>
-        <h2>Dr Rafal Banas</h2>
-        <p class="roster-cred">Fellow of the College of Family Physicians</p>
-        <p>Along with Dr Mike and Dr Silva, one of the longest serving physicians in Chetwynd. Competing with Dr Mike for the oldest and most tired, Dr Banas is the primary physician serving the community of Saulteau, with offices both in town and at the lake. Originally from Poland, Dr Banas has an award somewhere for hardest working and most promising new junior doctor to graduate from the Northern Program in his year. He cares a lot, tries hard, and has a big heart. He married a local girl from Chetwynd and hopes to be able to stay here and serve the community.</p>
-      </div>
-    </article>
-
-    <article class="roster-card" id="johnson-alakaye">
-      <figure class="roster-photo">${rosterPhoto("johnson", 1100, 1375, "Illustration of Dr Johnson Alakaye as a doctor-knight with a sword and shield, standing on a giant tuberculosis bacterium.")}</figure>
-      <div>
-        <p class="roster-role">MSA Executive</p>
-        <h2>Dr Johnson Alakaye</h2>
-        <p class="roster-cred">Family Medicine, Infectious Disease</p>
-        <p>Previously a researcher and infectious disease and TB specialist from Africa, Dr John is the best dressed of the MSA executive by far and has the most distinguished career as well. Extremely smart, a caring man with a big heart, he actually wrote parts of the guidelines and protocols still used around the world for treating TB to this very day. His family unfortunately lives far away from him and us in the southern USA because of immigration difficulties, which must be very difficult for him.</p>
-      </div>
-    </article>
-
-    <article class="roster-book" id="kassy">
-      <figure class="roster-photo">${rosterPhoto("kassy-art", 933, 1400, "Illustration of Kassy in gold armour, lightning in one hand and a staff in the other.")}</figure>
-      <div>
-        <p class="roster-role">MSA Coordinator</p>
-        <h2>Ms Kassy M</h2>
-        <p class="roster-cred">Pharmacy</p>
-        <p>Previously in pharmacy in the Philippines before moving to Chetwynd. Kassy is best known for her incredible, witty, charming, and kind heart and personality. She also <strong>COMPETED FOR CHETWYND</strong> in Miss Universe Canada, which we're pretty sure is a first. She has (possibly) too many cats and frequently has to drive her husband to work in Dawson as he is too tired to drive himself there, quite possibly crashing.</p>
-      </div>
-      <figure class="roster-photo">${rosterPhoto("kassy-portrait", 937, 1400, "Pageant portrait of Kassy.")}</figure>
-    </article>
-
-    <article class="roster-card" id="monique">
-      <figure class="roster-photo">${rosterPhoto("monique", 400, 400, "Portrait of Monique J in a bright pink jacket, chin resting on her hand, against a pink background with hearts.")}</figure>
-      <div>
-        <p class="roster-role">Doctors of BC Advisor</p>
-        <h2>Monique J</h2>
-        <p class="roster-cred">Business Systems Analyst</p>
-        <p>A lifelong and close association with the North and with the communities of Fort Nelson and Dawson Creek. Monique served for 16 years as an executive at Shell before moving into the public service in 2015. She has been with Doctors of BC since 2020 and specializes in "senior level management in the implementation of significant and new change and transformation programs, the creation of service-related business models, governance, and global transformation initiatives." She has a master's degree in Systems Thinking.</p>
-      </div>
-    </article>
-
-    <section class="roster-mentions" aria-labelledby="honourable-mentions">
-      <h2 id="honourable-mentions">Honourable mentions</h2>
-      <article class="roster-mention">
-        <p class="roster-role">Deputy Medical Director for the South Peace Region</p>
-        <h3>Dr Bron Finkelstein</h3>
-        <p class="roster-cred">Family Physician, Instructor at UBC, Ultrasound Instructor, Residency Program Coordinator</p>
-        <p>Just an incredible guy and an incredible doctor; I really look up to him. He has made massive improvements in the Chetwynd hospital and our local health system. Where I describe myself as "Try Hard" for my patients and my community, I would describe him as "Does Hard": he really understands how to act, how to talk, and how to push positive change in a way I would love to, but likely never will.</p>
-        <p class="roster-from">From Dr Mike</p>
-      </article>
-      <article class="roster-mention">
-        <p class="roster-role">Chetwynd Hospital, Chief of Staff</p>
-        <h3>Dr Landon Sayler</h3>
-        <p class="roster-cred">Family Physician</p>
-        <p>Landon is just an amazing guy with an amazing down-to-earth attitude, Bron's best friend from when they did medical school together, and all I can say is that we are lucky to have him. An avid hunter and outdoorsman with an amazing sense of humour, and the only guy I know who can wear a man bun and make it look good. Just a phenomenal addition to the team.</p>
-        <p class="roster-from">From Dr Mike</p>
-      </article>
-    </section>
-  </div>`,
+  plain: bios.profiles.map(function (person) { return (person.name || bios.moniqueName) + " " + person.text; }).join(" ") + " " + bios.mentions.map(function (person) { return person.name + " " + person.text; }).join(" "),
+  main: renderBios(),
 });
 
 add({
@@ -604,12 +599,12 @@ add({
   title: "Job Postings",
   description: "Job postings from the Chetwynd Medical Staff Association. None are listed in this first version.",
   eyebrow: "About Us",
-  hero: heroPage("Job Postings", "About Us"),
+  hero: heroPage("Job Postings", "About Us", "powder"),
   sidebar: aboutSidebar("/about/job-postings/"),
   plain: "Job postings none at this time placeholder",
   main: `<div class="empty-panel">
     <h2>No postings right now</h2>
-    <p>The Chetwynd Medical Staff Association has no job postings on this site. [placeholder] A posting will be added here when one is approved for the public page.</p>
+    <p>Nothing from the association is posted here right now. [placeholder] When there is a real posting, it will show up on this page.</p>
   </div>`,
 });
 
@@ -618,7 +613,7 @@ add({
   path: "/news/",
   title: "News",
   description: "Announcements for Chetwynd medical staff. Early posts are draft notes, and several details are still placeholders.",
-  hero: heroPage("News"),
+  hero: heroPage("News", "", "entrance"),
   sidebar: newsSidebar(),
   plain: news.map(function (item) { return item.title + " " + strip(item.html); }).join(" "),
   main: `<div class="chip-row" role="group" aria-label="Filter news">
@@ -637,7 +632,7 @@ news.forEach(function (item) {
     title: item.title,
     description: teaser(item.html, 160),
     eyebrow: "News",
-    hero: heroPage(item.title, "News"),
+    hero: heroPage(item.title, "News", "entrance"),
     sidebar: newsSidebar(item.slug),
     plain: item.title + " " + strip(item.html),
     main: `<article class="prose">
@@ -653,7 +648,7 @@ add({
   path: "/calendar/",
   title: "Calendar",
   description: "Sample calendar for Chetwynd medical staff meetings. Dates marked placeholder are not confirmed notices.",
-  hero: heroPage("Calendar"),
+  hero: heroPage("Calendar", "", "falls"),
   sidebarFirst: true,
   plain: events.map(function (item) { return item.title + " " + item.date + " " + item.tag + " " + item.place; }).join(" "),
   sidebar: `<div class="side-card">
@@ -678,7 +673,7 @@ add({
     <div class="side-card">
       ${monthGrid(2026, 10)}${monthGrid(2026, 11)}${monthGrid(2026, 12)}${monthGrid(2027, 1)}
     </div>`,
-  main: `<div class="prose"><p>The meetings below are a sample schedule so the page has somewhere to put a real calendar later. Statutory holidays are public dates. Anything marked [placeholder] is not an official notice.</p></div>
+  main: `<div class="prose"><p>This is a sample calendar, so the page has a shape for the real one later. The statutory holidays are real. Anything marked [placeholder] is not an official notice.</p></div>
     <div data-event-list>${events.map(eventRow).join("")}</div>
     <p data-event-empty hidden>No sample events match those filters.</p>`,
 });
@@ -689,7 +684,7 @@ events.filter(function (item) { return !item.holiday; }).forEach(function (item)
     title: item.title,
     description: item.title + " on " + longDate(item.date) + ". " + item.time + " " + item.place,
     eyebrow: "Calendar",
-    hero: heroPage(item.title, "Calendar"),
+    hero: heroPage(item.title, "Calendar", "falls"),
     plain: item.title + " " + item.date + " " + item.time + " " + item.place + " " + strip(item.html),
     sidebar: `<div class="side-card"><h2>Event</h2>
         <p><strong>${esc(longDate(item.date))}</strong><br>${esc(item.time)}<br>${esc(item.place)}</p>
@@ -707,7 +702,7 @@ add({
   path: "/contact/",
   title: "Contact",
   description: "Contact the Chetwynd Medical Staff Association at Admin@chetwyndmedical.ca. Phone and mailing address are still placeholders. Hospital details are Northern Health's published numbers.",
-  hero: heroPage("Contact"),
+  hero: heroPage("Contact", "", "pine"),
   sidebar: `<div class="side-card">
       <h2>Association</h2>
       <p>Email: ${emailLink()}</p>
@@ -723,7 +718,7 @@ add({
     </div>`,
   plain: "Contact Admin@chetwyndmedical.ca form phone mailing address placeholder Chetwynd Hospital and Health Centre 5500 Hospital Road 250-788-2236",
   main: `<div class="prose">
-      <p>Write to ${emailLink()}, or use the form for a general question. A star marks a required field. Phone and mailing address for the association are still [placeholder].</p>
+      <p>Write to ${emailLink()}, or use the form. A star means we need that field. The association's phone and mailing address are still [placeholder].</p>
     </div>
     <form class="stack-form" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="contact">
@@ -754,7 +749,7 @@ add({
   path: "/login/",
   title: "Member Sign In",
   description: "Passwordless sign-in for allow-listed Chetwynd Medical Staff Association members.",
-  hero: heroPage("Member Sign In"),
+  hero: heroPage("Member Sign In", "", "dam"),
   solo: true,
   plain: "Member sign in magic link email allow list",
   main: `<div class="narrow">
@@ -772,7 +767,7 @@ add({
   path: "/search/",
   title: "Search",
   description: "Search public pages on the Chetwynd Medical Staff Association website.",
-  hero: heroPage("Search"),
+  hero: heroPage("Search", "", "townsite"),
   solo: true,
   plain: "Search public pages of this website",
   main: `<form id="site-search" class="stack-form" role="search" action="/search/" method="get">
@@ -787,19 +782,21 @@ add({
 add({
   path: "/credits/",
   title: "Image credits",
-  description: "Stock photographs on this site are from Unsplash. Community-page photographs are from Wikimedia Commons. They are not pictures of Chetwynd staff or patients.",
-  hero: heroPage("Image credits"),
+  description: "Photograph credits for chetwyndmedical.ca. Local pictures are openly licensed. Role illustrations were supplied for the association.",
+  hero: heroPage("Image credits", "", "baldy"),
   solo: true,
   plain: "Unsplash image credits Lato font SIL Open Font License",
   main: `<div class="prose">
-      <p>The crest in the header and footer is the Chetwynd Medical Staff Association logo. A high-resolution copy is kept with the site files. The older page photographs are generic stock images. They do not show Chetwynd physicians, the Chetwynd Hospital and Health Centre, or local events.</p>
-      <p>Those stock photographs are from Unsplash and are used under the <a href="https://unsplash.com/license">Unsplash License</a>.</p>
-      <ul>${photos.map(function (photo) {
-        return `<li>${esc(photo.caption)}. <a href="${esc(photo.href)}">Source image</a>.</li>`;
+      <p>The crest in the header and footer is the Chetwynd Medical Staff Association logo. Page-top photographs are of Chetwynd and the Peace country. They were resized for this site. The licence on each one is unchanged.</p>
+      <h2>Page-top photographs</h2>
+      <ul>${Object.keys(banners).map(function (key) {
+        const photo = banners[key];
+        return `<li>${esc(photo.alt)} <a href="${esc(photo.file)}">${esc(photo.author)}</a>, <a href="${esc(photo.license.href)}">${esc(photo.license.name)}</a>.</li>`;
       }).join("")}</ul>
       <h2>Community page photographs</h2>
-      <p>These are openly licensed photographs of the town and nearby places. They are not staff portraits.</p>
+      <p>These are the same kind of openly licensed pictures, shown in the body of the community page. They are not staff portraits.</p>
       <ul>${town.creditItems}</ul>
+      <p>The pictures on Our Roles were supplied for the association. Where the alt text says illustration, the picture is artwork, not a photograph from a shift.</p>
       <p>The text is set in Lato, licensed under the SIL Open Font License. A copy of that license is stored with the font files in this project.</p>
     </div>`,
 });
@@ -808,7 +805,7 @@ add({
   path: "/thank-you/",
   title: "Thank you",
   description: "Your message was sent to the Chetwynd Medical Staff Association site form.",
-  hero: heroPage("Thank you"),
+  hero: heroPage("Thank you", "", "highway"),
   solo: true,
   plain: "Thank you form submitted",
   main: `<div class="prose">
@@ -824,7 +821,7 @@ const notFound = layout({
   path: "/404.html",
   title: "Page not found",
   description: "That page is not on the Chetwynd Medical Staff Association site.",
-  hero: heroPage("Page not found"),
+  hero: heroPage("Page not found", "", "entrance"),
   solo: true,
   main: `<div class="prose"><p>That address is not on this site. Try the <a href="/">home page</a> or <a href="/search/">search</a>.</p></div>`,
 });
@@ -868,7 +865,7 @@ function loadPublicPages() {
       title,
       description: title,
       eyebrow: "Pages",
-      hero: heroPage(title, "Pages"),
+      hero: heroPage(title, "Pages", "townsite"),
       solo: true,
       plain: raw,
       main: `<article class="prose"><pre>${raw.replace(/[&<>]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[char]))}</pre></article>`,
