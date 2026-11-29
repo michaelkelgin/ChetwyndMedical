@@ -95,10 +95,11 @@ function renderTown(esc) {
     const src = "https://www.youtube-nocookie.com/embed/" + id;
     const playWord = item.kind === "audio" ? "Play audio" : "Play video";
     const heading = featured ? "h2" : "h3";
-    return `<article class="${featured ? "town-feature" : "town-card"}">
+    const frame = item.frame === "portrait" ? " is-portrait" : item.frame === "square" ? " is-square" : "";
+    return `<article class="${featured ? "town-feature" : "town-piece"}">
       <${heading}>${title}</${heading}>
       ${credit}
-      <div class="yt-slot">
+      <div class="yt-slot${frame}">
         <button type="button" class="yt-play" data-yt-src="${esc(src)}" data-yt-title="${title}">
           <span class="yt-play-face" aria-hidden="true">
             <svg viewBox="0 0 80 80" width="80" height="80"><circle cx="40" cy="40" r="38" fill="#3d2415"/><path d="M34 26 L58 40 L34 54 Z" fill="#fff"/></svg>
@@ -449,13 +450,13 @@ function renderTown(esc) {
   const peopleMain = `<div class="town">
     <p class="town-lead">We look after our neighbours, and then we see them in town. The words further down are ours. Everyone featured here chose to be part of this, and can ask us to take their piece down any time.</p>
     ${featured ? videoSlot(featured, true) : ""}
-    <!--BIOS-->
     ${moreStories.length ? `<section class="town-section" aria-labelledby="more-stories">
       <h2 id="more-stories">More from our people</h2>
-      <ul class="town-card-grid">
+      <ul class="town-card-grid town-people-grid">
         ${moreStories.map(function (html) { return `<li>${html}</li>`; }).join("")}
       </ul>
     </section>` : ""}
+    <!--BIOS-->
     <p class="town-fine">The player uses YouTube's privacy-enhanced domain, youtube-nocookie.com, and it does not load until you press play. Caption controls, if the video has them, are inside the player.</p>
   </div>`;
 
@@ -482,7 +483,7 @@ function renderTown(esc) {
       {
         path: "/our-people/",
         title: "Our People",
-        description: "Emmanuel the Pius, from our people in Chetwynd. Everyone featured here chose to be part of this.",
+        description: "Films and songs from our people in Chetwynd. Everyone featured here chose to be part of this.",
         kicker: "We look after our neighbours here.",
         heroTitle: "Our people",
         main: peopleMain,

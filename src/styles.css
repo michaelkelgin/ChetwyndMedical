@@ -1001,6 +1001,13 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: 0.7; }
   border-radius: 16px;
   overflow: hidden;
 }
+.yt-slot.is-portrait { aspect-ratio: 9 / 16; }
+.yt-slot.is-square { aspect-ratio: 1 / 1; }
+.town-piece h3 {
+  margin: 0 0 0.45rem;
+  color: #3d2415;
+}
+.town-piece p { margin: 0.55rem 0 0; }
 .yt-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .yt-play {
   appearance: none;
@@ -1052,7 +1059,11 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: 0.7; }
 @media (min-width: 700px) {
   .town-split { grid-template-columns: 1fr 1fr; align-items: start; }
   .town-card-grid { grid-template-columns: 1fr 1fr; }
+  .town-people-grid { grid-template-columns: 1fr 1fr; align-items: start; }
   .town-event { grid-template-columns: 14rem minmax(0, 1fr); align-items: start; }
+}
+@media (min-width: 1100px) {
+  .town-people-grid { grid-template-columns: 1fr 1fr 1fr; }
 }
 @media (min-width: 960px) {
   .town-notes { grid-template-columns: 1fr 1fr; }
