@@ -1,7 +1,7 @@
 /** Our Roles wording. Edit the strings here. Do not add facts in the page template. */
 
 module.exports = {
-  moniqueName: "Monique J",
+  moniqueName: "Monicque J",
   profiles: [
     {
       id: "msa-president",
@@ -34,7 +34,21 @@ module.exports = {
       width: 1100,
       height: 1375,
       alt: "Illustration of Dr Johnson Alakaye as a doctor-knight with a sword and shield, standing on a giant tuberculosis bacterium.",
-      text: "Previously a researcher and infectious disease and TB specialist in Africa, Dr Johnson is by far the best-dressed member of the MSA executive, and has the most distinguished career too. Extremely smart and caring, with a big heart, he helped write guidelines and protocols that are still used around the world to treat TB.",
+      text: "Dr Johnson is by far the best-dressed member of the MSA executive, and he has a big heart. During his medical residency in Nigeria, a child's death from tuberculosis turned his work toward TB and HIV. He then worked with Partners In Health at the Botsabelo MDR-TB Hospital in Maseru, Lesotho, where he and his team treated multidrug-resistant tuberculosis, including in children. He is named among the people who commented on a World Health Organization task-force note about the 2018 changes to treatment of multidrug- and rifampicin-resistant TB. In 2018 he published a paper on how long multidrug-resistant tuberculosis took to clear from sputum culture in people with HIV and people without HIV, in Lesotho. He now practises family medicine at the Chetwynd Primary Care Clinic.",
+      sources: [
+        {
+          label: "Partners In Health, 24 October 2014",
+          href: "https://www.pih.org/article/in-lesotho-a-concerted-effort",
+        },
+        {
+          label: "WHO task-force questions, June 2019 (PDF)",
+          href: "https://www.who.int/docs/default-source/documents/tuberculosis/mdr-rr-tb-taskforce-faqs-updated-june2019.pdf",
+        },
+        {
+          label: "Sputum culture conversion paper, 2018",
+          href: "https://www.semanticscholar.org/paper/Time-to-sputum-culture-conversion-of-tuberculosis-Alakaye/bbf9cfdcb539b8f4038b525f7e57450ee4c911ad",
+        },
+      ],
     },
     {
       id: "kassy",
@@ -56,7 +70,7 @@ module.exports = {
           alt: "Pageant portrait of Kassy.",
         },
       ],
-      text: "Kassy worked in pharmacy in the Philippines before moving to Chetwynd. She is best known for her wit, charm, and kind heart. She also competed FOR CHETWYND in Miss Universe Canada, which we're pretty sure is a first. She has (possibly) too many cats.",
+      text: "Kassy worked in pharmacy in the Philippines before moving to Chetwynd. She is best known for her wit, charm, and kind heart. She competed in Miss Universe Canada, introduced on stage as Kassandra Mayol from Chetwynd, which we're pretty sure is a first. She has (possibly) too many cats. She is also Dr Mike's wife (he'd like it noted he's very lucky). As MSA Coordinator, she works under the MSA's conflict-of-interest rules, and Dr Mike steps out of decisions about her role.",
     },
     {
       id: "monique",
@@ -67,7 +81,7 @@ module.exports = {
       width: 400,
       height: 400,
       alt: "Portrait of {name} in a bright pink jacket, chin resting on her hand, against a pink background with hearts.",
-      text: "A lifelong and close association with the North and with the communities of Fort Nelson and Dawson Creek. Monique served for 16 years as an executive at Shell before moving into the public service in 2015. She has been with Doctors of BC since 2020 and specializes in \"senior level management in the implementation of significant / new change & transformation programs, the creation of service related business models, governance and global transformation initiatives.\" She has a master's degree in Systems Thinking.",
+      text: "A lifelong and close association with the North and with the communities of Fort Nelson and Dawson Creek. Monicque served for 16 years as an executive at Shell before moving into the public service in 2015. She has been with Doctors of BC since 2020 and specializes in \"senior level management in the implementation of significant / new change & transformation programs, the creation of service related business models, governance and global transformation initiatives.\" She has a master's degree in Systems Thinking.",
     },
   ],
   mentions: [

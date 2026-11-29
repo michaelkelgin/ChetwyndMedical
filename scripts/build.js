@@ -412,6 +412,10 @@ function renderBios() {
   const cards = bios.profiles.map(function (person) {
     const name = nameOf(person);
     const text = esc(person.text).replace("FOR CHETWYND", "<strong>FOR CHETWYND</strong>");
+    const sources = (person.sources || []).map(function (source) {
+      return `<a href="${esc(source.href)}">${esc(source.label)}</a>`;
+    }).join(" · ");
+    const sourceLine = sources ? `<p class="roster-sources">${sources}</p>` : "";
     if (person.layout === "book") {
       return `<article class="roster-book" id="${esc(person.id)}">
         <figure class="roster-photo">${rosterPhoto(person.images[0].image, person.images[0].width, person.images[0].height, person.images[0].alt)}</figure>
@@ -420,6 +424,7 @@ function renderBios() {
           <h2>${esc(name)}</h2>
           <p class="roster-cred">${esc(person.cred)}</p>
           <p>${text}</p>
+          ${sourceLine}
         </div>
         <figure class="roster-photo">${rosterPhoto(person.images[1].image, person.images[1].width, person.images[1].height, person.images[1].alt)}</figure>
       </article>`;
@@ -432,6 +437,7 @@ function renderBios() {
         <h2>${esc(name)}</h2>
         <p class="roster-cred">${esc(person.cred)}</p>
         <p>${text}</p>
+        ${sourceLine}
       </div>
     </article>`;
   }).join("");

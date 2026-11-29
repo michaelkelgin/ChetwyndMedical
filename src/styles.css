@@ -642,6 +642,10 @@ h1, h2, h3 { line-height: 1.25; font-weight: 700; }
   display: grid;
   gap: 0.9rem;
 }
+.roster-sources {
+  margin: 0.55rem 0 0;
+  font-size: 0.82rem;
+}
 .roster-from {
   margin: 0.7rem 0 0;
   font-size: 0.78rem;
