@@ -47,6 +47,18 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/about/job-postings"
+  to = "/about/healthcare-careers/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about/job-postings/"
+  to = "/about/healthcare-careers/"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/assets/*"
   [headers.values]

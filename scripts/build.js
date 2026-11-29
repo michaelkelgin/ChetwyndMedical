@@ -24,7 +24,7 @@ const nav = [
     children: [
       ["Mission and Goals", "/about/mission-and-goals/"],
       ["Our Team", "/about/team/"],
-      ["Job Postings", "/about/job-postings/"],
+      ["Healthcare Careers", "/about/healthcare-careers/"],
     ],
   },
   { label: "Careers", href: "/careers/" },
@@ -44,6 +44,7 @@ const footerLeft = [
   ["Community", "/community/"],
   ["Mission and Goals", "/about/mission-and-goals/"],
   ["Our Team", "/about/team/"],
+  ["Healthcare Careers", "/about/healthcare-careers/"],
   ["Our People", "/our-people/"],
 ];
 const footerRight = [
@@ -516,11 +517,11 @@ add({
 add({
   path: "/about/",
   title: "About Us",
-  description: "What the Chetwynd Medical Staff Association is for: purpose, open seats on the team, roles, and job postings.",
+  description: "What the Chetwynd Medical Staff Association is for: mission, the people, the team, and healthcare careers.",
   eyebrow: "About Us",
   hero: heroPage("About Us", "", "townsite"),
   sidebar: aboutSidebar("/about/"),
-  plain: "About the Chetwynd Medical Staff Association purpose team roles job postings",
+  plain: "About the Chetwynd Medical Staff Association mission team healthcare careers",
   main: `<div class="card-grid two">
     <a class="info-card" href="/about/mission-and-goals/">
       <h2>Mission and Goals</h2>
@@ -537,9 +538,9 @@ add({
       <p>A short note on how we sit together. The faces are on Our People.</p>
       <span class="more">More +</span>
     </a>
-    <a class="info-card" href="/about/job-postings/">
-      <h2>Job Postings</h2>
-      <p>There are no postings on this first version of the site.</p>
+    <a class="info-card" href="/about/healthcare-careers/">
+      <h2>Healthcare Careers</h2>
+      <p>Career information for doctors, nurses, and the other people who keep this hospital going.</p>
       <span class="more">More +</span>
     </a>
   </div>`,
@@ -583,16 +584,23 @@ add({
 });
 
 add({
-  path: "/about/job-postings/",
-  title: "Job Postings",
-  description: "Job postings from the Chetwynd Medical Staff Association. None are listed in this first version.",
+  path: "/about/healthcare-careers/",
+  title: "Healthcare Careers",
+  description: "Career information for doctors, nurses, and other healthcare roles in Chetwynd. The association does not post the jobs.",
   eyebrow: "About Us",
-  hero: heroPage("Job Postings", "About Us", "powder"),
-  sidebar: aboutSidebar("/about/job-postings/"),
-  plain: "Job postings none at this time placeholder",
-  main: `<div class="empty-panel">
-    <h2>No postings right now</h2>
-    <p>We don't have an association job posted here right now. When we do, it will show up on this page.</p>
+  hero: heroPage("Healthcare Careers", "About Us", "powder"),
+  sidebar: aboutSidebar("/about/healthcare-careers/"),
+  plain: "Healthcare careers doctors nurses allied health training residency Northern Health Chetwynd",
+  main: `<div class="prose">
+    <p>This page gathers the public career information we could check, for doctors, nurses, and the other people who keep a small hospital going. Northern Health posts the jobs. We don't.</p>
+    <p>If you are a patient, this is not how you book care. If you need us tonight, call 9-1-1 or come to the emergency department.</p>
+    <ul>
+      <li><a href="/careers/#physicians">Physicians</a>. The Chetwynd family-medicine posting, and the rural incentives behind it.</li>
+      <li><a href="/careers/#nurses-and-others">Nurses, imaging, lab, allied health, and care aides</a>. Recruitment and retention offers, with the gaps marked.</li>
+      <li><a href="/careers/#training">A path in for local people</a>. Paid health-care-assistant training, and the college routes in Dawson Creek and Fort St. John.</li>
+      <li><a href="/careers/#residency">Family-medicine residency in this region</a>. Time in Chetwynd from Fort St. John, and a residency based here.</li>
+    </ul>
+    <p>The figures live on <a href="/careers/">Careers</a>, each one tied to the page we read. If a number was not on that page, it is marked there, not guessed here.</p>
   </div>`,
 });
 
