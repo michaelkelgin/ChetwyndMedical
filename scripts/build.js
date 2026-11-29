@@ -819,7 +819,7 @@ town.pages.forEach(function (page) {
     }).join(" ") + " " + bios.mentions.map(function (person) {
       return person.name + " " + person.text;
     }).join(" ");
-    page.description = "The Chetwynd medical staff you can meet here, in our own words, plus one video ready to play.";
+    page.description = "The Chetwynd medical staff you can meet here, in our own words, with films and songs they chose to share.";
   }
   add(page);
 });
