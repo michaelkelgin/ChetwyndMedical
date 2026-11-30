@@ -26,7 +26,7 @@ module.exports = {
       text: "Along with Dr Mike and Dr Silva, one of the longest-serving physicians in Chetwynd. Competing with Dr Mike for oldest and most tired, Dr Banas is the primary physician serving the community of Saulteau, with offices in town and at the lake. Originally from Poland, he has an award somewhere for the hardest-working and most promising new junior doctor to graduate from the Northern program in his year. He cares a lot, works hard, has a big heart, and hopes to stay here and serve the community for a long time.",
     },
     {
-      id: "johnson-alakaye",
+      id: "dr-johnson-alakaye",
       role: "MSA Executive",
       name: "Dr Johnson Alakaye",
       cred: "Family Medicine, Infectious Disease",
@@ -34,21 +34,7 @@ module.exports = {
       width: 1100,
       height: 1375,
       alt: "Illustration of Dr Johnson Alakaye as a doctor-knight with a sword and shield, standing on a giant tuberculosis bacterium.",
-      text: "Dr Johnson is by far the best-dressed member of the MSA executive, and he has a big heart. During his medical residency in Nigeria, a child's death from tuberculosis turned his work toward TB and HIV. He then worked with Partners In Health at the Botsabelo MDR-TB Hospital in Maseru, Lesotho, where he and his team treated multidrug-resistant tuberculosis, including in children. He is named among the people who commented on a World Health Organization task-force note about the 2018 changes to treatment of multidrug- and rifampicin-resistant TB. In 2018 he published a paper on how long multidrug-resistant tuberculosis took to clear from sputum culture in people with HIV and people without HIV, in Lesotho. He now practises family medicine at the Chetwynd Primary Care Clinic.",
-      sources: [
-        {
-          label: "Partners In Health, 24 October 2014",
-          href: "https://www.pih.org/article/in-lesotho-a-concerted-effort",
-        },
-        {
-          label: "WHO task-force questions, June 2019 (PDF)",
-          href: "https://www.who.int/docs/default-source/documents/tuberculosis/mdr-rr-tb-taskforce-faqs-updated-june2019.pdf",
-        },
-        {
-          label: "Sputum culture conversion paper, 2018",
-          href: "https://www.semanticscholar.org/paper/Time-to-sputum-culture-conversion-of-tuberculosis-Alakaye/bbf9cfdcb539b8f4038b525f7e57450ee4c911ad",
-        },
-      ],
+      text: "Odunayo Johnson Alakaye is an internationally experienced Family Physician with a diverse clinical background spanning Nigeria, Lesotho, Papua New Guinea, Australia, and Canada. Throughout his career, he has practised Family and Emergency Medicine while also contributing extensively to the clinical and programmatic management of tuberculosis (TB), HIV, and multidrug-resistant tuberculosis (MDR-TB). His work in this field includes serving as a Principal Investigator in pivotal MDR-TB research that contributed to advancing and shaping treatment approaches globally. Since 2024, Dr. Alakaye has been practising in Chetwynd, British Columbia, providing comprehensive family and emergency medical care to rural and remote communities. He is also actively involved in medical education and remains committed to strengthening healthcare delivery in underserved and resource-limited settings.",
     },
     {
       id: "kassy",

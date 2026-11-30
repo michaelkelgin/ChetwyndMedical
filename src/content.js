@@ -2,6 +2,37 @@
 
 const news = [
   {
+    slug: "northern-health-drug-advisory",
+    title: "Northern Health drug advisory",
+    date: "2026-11-30",
+    until: "2026-12-04",
+    tags: ["News"],
+    html: `
+      <p>Northern Health drug advisory, in effect until December 4, 2026. Medetomidine and benzodiazepines are being found in the local drug supply, raising overdose risk. Don't use alone, carry naloxone, and call 911 in an emergency.</p>
+      <p><a href="https://www.princegeorgecitizen.com/latest/drug-advisory-issued-for-northern-health-region-13051181">Prince George Citizen</a></p>
+    `,
+  },
+  {
+    slug: "patients-first-review-2026-11-26",
+    title: "The 100-day Patients First review",
+    date: "2026-11-26",
+    tags: ["News"],
+    html: `
+      <p>B.C.'s new Health Minister has been asked to finish a 100-day 'Patients First' review of the health system, including keeping rural ERs open. The Chetwynd MSA will be watching it closely and speaking up for our community.</p>
+      <p><a href="https://thetyee.ca/News/2026/11/26/Doerkson-Mandate-Letters/">The Tyee, November 26, 2026</a></p>
+    `,
+  },
+  {
+    slug: "rural-care-priority-2026-11-23",
+    title: "Keep rural doctors, and keep the ERs open",
+    date: "2026-11-23",
+    tags: ["News"],
+    html: `
+      <p>The BC College of Family Physicians is asking the new provincial government to make rural care a priority: keep rural doctors, keep our ERs open, and cut the paperwork that takes time away from patients. Chetwynd's physicians support that call.</p>
+      <p><a href="https://www.cjdctv.com/news/article/bc-family-doctors-urge-action-on-rural-health-care-as-ongoing-staffing-challenges-continue-in-northeast-bc/">CJDC TV, November 23, 2026</a></p>
+    `,
+  },
+  {
     slug: "welcome-to-the-chetwynd-medical-site",
     title: "A first public page for Chetwynd medical staff",
     date: "2026-10-22",

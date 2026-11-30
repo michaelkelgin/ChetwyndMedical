@@ -1,6 +1,11 @@
 const fs = require("fs");
 const path = require("path");
 const { news, events, board, support } = require("../src/content");
+function noticeOpen(item) {
+  if (!item.until) return true;
+  return new Date().toISOString().slice(0, 10) <= item.until;
+}
+const currentNews = news.filter(noticeOpen);
 const bios = require("../src/data/bios");
 const banners = require("../src/data/banners");
 const { renderTown } = require("../src/town-pages");
@@ -306,7 +311,8 @@ function layout(opts) {
 }
 
 function newsCard(item) {
-  return `<li data-news-item data-tags="${esc(item.tags.join(","))}">
+  const until = item.until ? ` data-until="${esc(item.until)}"` : "";
+  return `<li data-news-item data-tags="${esc(item.tags.join(","))}"${until}>
     <a class="news-card" href="/news/${item.slug}/">
       <time class="news-date" datetime="${item.date}">${esc(longDate(item.date))}</time>
       <h3>${esc(item.title)}</h3>
@@ -347,11 +353,12 @@ function aboutSidebar(path) {
 }
 
 function newsSidebar(exceptSlug) {
-  const items = news.filter(function (item) { return item.slug !== exceptSlug; }).slice(0, 4);
+  const items = currentNews.filter(function (item) { return item.slug !== exceptSlug; }).slice(0, 4);
   return `<div class="side-card">
       <h2>Recent news</h2>
       <ul class="side-links compact-news">${items.map(function (item) {
-        return `<li><a href="/news/${item.slug}/"><time datetime="${item.date}">${esc(shortDate(item.date))}</time>${esc(item.title)}</a></li>`;
+        const until = item.until ? ` data-until="${esc(item.until)}"` : "";
+        return `<li${until}><a href="/news/${item.slug}/"><time datetime="${item.date}">${esc(shortDate(item.date))}</time>${esc(item.title)}</a></li>`;
       }).join("")}</ul>
     </div>
     ${contactCard()}`;
@@ -506,7 +513,7 @@ add({
   hero: heroHome(),
   lead: town.homeLead,
   main: `<h2 class="section-link"><a href="/news/">Recent News +</a></h2>
-    <ul class="news-list">${news.slice(0, 3).map(newsCard).join("")}</ul>
+    <ul class="news-list">${currentNews.slice(0, 3).map(newsCard).join("")}</ul>
     <p class="see-more"><a class="more" href="/news/">See more news articles +</a></p>`,
   sidebar: `<h2 class="section-link"><a href="/calendar/">Upcoming Events +</a></h2>
     <div data-upcoming-list>${events.filter(function (item) { return item.date >= "2026-10-22"; }).slice(0, 6).map(eventRow).join("")}</div>
@@ -611,18 +618,19 @@ add({
   description: "Announcements for Chetwynd medical staff. Early posts are draft notes, and several details are still placeholders.",
   hero: heroPage("News", "", "entrance"),
   sidebar: newsSidebar(),
-  plain: news.map(function (item) { return item.title + " " + strip(item.html); }).join(" "),
+  plain: currentNews.map(function (item) { return item.title + " " + strip(item.html); }).join(" "),
   main: `<div class="chip-row" role="group" aria-label="Filter news">
       ${newsTags.map(function (tag, index) {
         const value = tag === "All" ? "all" : tag;
         return `<button class="chip${index === 0 ? " is-active" : ""}" type="button" data-news-filter="${esc(value)}">${esc(tag)}</button>`;
       }).join("")}
     </div>
-    <ul class="news-list">${news.map(newsCard).join("")}</ul>
+    <ul class="news-list">${currentNews.map(newsCard).join("")}</ul>
     <p class="form-note">For more information, write to ${emailLink()} or use the <a href="/contact/">contact form</a>.</p>`,
 });
 
-news.forEach(function (item) {
+currentNews.forEach(function (item) {
+  const until = item.until ? ` data-until="${esc(item.until)}"` : "";
   add({
     path: "/news/" + item.slug + "/",
     title: item.title,
@@ -631,7 +639,7 @@ news.forEach(function (item) {
     hero: heroPage(item.title, "News", "entrance"),
     sidebar: newsSidebar(item.slug),
     plain: item.title + " " + strip(item.html),
-    main: `<article class="prose">
+    main: `<article class="prose"${until}>
       <p class="meta"><time datetime="${item.date}">${esc(longDate(item.date))}</time> · ${esc(item.tags.join(", "))}</p>
       ${item.html}
       <p><a class="more" href="/news/">All news</a></p>
