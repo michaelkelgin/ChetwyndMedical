@@ -204,6 +204,11 @@
     });
   });
 
+  document.querySelectorAll("[data-until]").forEach(function (node) {
+    const end = new Date(node.getAttribute("data-until") + "T23:59:59");
+    if (new Date() > end) node.hidden = true;
+  });
+
   const communityList = document.querySelector("[data-community-events]");
   if (communityList) {
     const today = new Date();

@@ -411,7 +411,7 @@ function renderTown(esc) {
     </section>
 
     <section class="town-section" id="local-calendar">
-      <h2>Local events</h2>
+      <h2>Coming up in Chetwynd</h2>
       <p>Last updated <time datetime="${esc(communityEvents.lastUpdated)}">${esc(longDate(communityEvents.lastUpdated))}</time>. Add a date, title, location, and link in the community events file, then rebuild. Past dates drop off in the browser. Annual events without a posted future date stay in the sections above, not in this list.</p>
       <div data-community-events>
         ${eventItems}
