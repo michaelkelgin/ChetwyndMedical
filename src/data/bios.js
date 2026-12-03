@@ -12,7 +12,7 @@ module.exports = {
       width: 859,
       height: 1400,
       alt: "Illustration of Dr Michael K Haldorson as an inquisitor in dark armour, with a stethoscope and a chest plate that reads Inquisitor MD.",
-      text: "Old, very tired, and a self-described 'very OK, very average family physician.' His biggest positive attribute by far is that, despite being old, tired and average, he truly tries hard for his patients, his community, and the people of the North East in general. He genuinely wants to see healthcare improve, especially on the systems and IT side, and wants to be part of the fabric that makes Chetwynd 'the hidden gem of the North' (an actual quote). He is best known for excessively long ER on-call shifts (routinely 48 or 60 hours, sometimes more), an attitude that often makes it hard to tell he's a doctor, getting in trouble for AI cat photos (and possibly websites), and having a lot of cats.",
+      text: "A rural family physician and GP oncologist, Dr Mike is committed to his patients, Chetwynd and the wider Northeast. He is particularly interested in improving healthcare systems and technology, and helping make Chetwynd the hidden gem of the North. Known for his informal sense of humour, AI cat photos (and possibly websites), and a household with a great many cats.",
     },
     {
       id: "rafal-banas",
@@ -23,7 +23,7 @@ module.exports = {
       width: 1024,
       height: 1024,
       alt: "Illustration of Dr Rafal Banas in a white coat and stethoscope, breaking a stack of wooden boards with one hand.",
-      text: "Along with Dr Mike and Dr Silva, one of the longest-serving physicians in Chetwynd. Competing with Dr Mike for oldest and most tired, Dr Banas is the primary physician serving the community of Saulteau, with offices in town and at the lake. Originally from Poland, he has an award somewhere for the hardest-working and most promising new junior doctor to graduate from the Northern program in his year. He cares a lot, works hard, has a big heart, and hopes to stay here and serve the community for a long time.",
+      text: "Along with Dr Mike and Dr Silva, Dr Banas is one of Chetwynd’s longest-serving physicians. Originally from Poland, he serves the Saulteau community, with offices in town and at the lake. He is known for his dedication, hard work and big heart, and hopes to continue serving the community for many years. He and Dr Mike also share a healthy sense of humour about the challenges of rural medicine.",
     },
     {
       id: "dr-johnson-alakaye",

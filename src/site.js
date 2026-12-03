@@ -60,7 +60,7 @@
     });
     if (!upcoming.querySelector(".event-row")) {
       const note = document.createElement("p");
-      note.textContent = "No dated items are left on this list.";
+      note.textContent = "No upcoming events are currently listed.";
       upcoming.appendChild(note);
     }
   }
@@ -72,7 +72,7 @@
     const tagButtons = Array.prototype.slice.call(document.querySelectorAll("[data-tag-filter]"));
     const empty = document.querySelector("[data-event-empty]");
     const params = new URLSearchParams(window.location.search);
-    let range = "all";
+    let range = "upcoming";
     let tag = params.get("tag") || "all";
 
     tagButtons.forEach(function (button) {
@@ -89,7 +89,7 @@
       rows.forEach(function (row) {
         const when = new Date(row.getAttribute("data-date") + "T00:00:00");
         const tagOk = tag === "all" || row.getAttribute("data-tag") === tag;
-        const rangeOk = range === "all" || (when >= now && when <= end);
+        const rangeOk = range === "all" || (when >= now && (range === "upcoming" || when <= end));
         row.hidden = !(tagOk && rangeOk);
       });
 

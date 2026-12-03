@@ -6,6 +6,7 @@ function noticeOpen(item) {
   return new Date().toISOString().slice(0, 10) <= item.until;
 }
 const currentNews = news.filter(noticeOpen);
+const todayLocal = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Dawson_Creek", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const bios = require("../src/data/bios");
 const banners = require("../src/data/banners");
 const { renderTown } = require("../src/town-pages");
@@ -50,7 +51,6 @@ const footerLeft = [
   ["Mission and Goals", "/about/mission-and-goals/"],
   ["Our Team", "/about/team/"],
   ["Healthcare Careers", "/about/healthcare-careers/"],
-  ["Our People", "/our-people/"],
 ];
 const footerRight = [
   ["News", "/news/"],
@@ -198,10 +198,10 @@ function footer() {
       <div class="legal">
         <div>
           <p>&copy; Chetwynd Medical Staff Association</p>
-          <p>First public version of chetwyndmedical.ca. If we don't know a detail, we say so, or we mark it [TO CONFIRM].</p>
+          <p>Supporting rural healthcare, our medical community and the people of Chetwynd.</p>
           <p><a href="/credits/">Image credits</a></p>
         </div>
-        <p>We work on land that Northern Health describes as the traditional territory of the Treaty 8 Nations. Our own acknowledgement, written with local Nations, isn't ready yet.</p>
+
       </div>
     </div>
   </footer>`;
@@ -227,7 +227,9 @@ function heroHome() {
     <div class="hero-slides">${heroPicture("highway")}</div>
     <div class="hero-shade"></div>
     <div class="wrap hero-inner">
-      <h1>We live in this valley, and we look after people at the hospital. If you are our patient, we want you to feel that we are trying. This site is us saying that, in plain words.</h1>
+      <h1>Local care. Stronger rural communities.</h1>
+      <p class="hero-kicker">Welcome to the Chetwynd Medical Staff Association. We live and work in this valley, caring for our neighbours and advocating for the future of rural medicine.</p>
+      <div class="town-cta-row"><a class="btn" href="/careers/">Work with us</a><a class="btn" href="/community/">Discover Chetwynd</a><a class="btn" href="/contact/">Healthcare contacts</a></div>
       ${heroCredit("highway")}
     </div>
   </section>`;
@@ -368,7 +370,7 @@ function contactCard() {
   return `<div class="side-card">
     <h2>Contact</h2>
     <p>Email ${emailLink()}</p>
-    <p>Phone and mailing address aren't listed here yet.</p>
+
     <a class="btn" href="/contact/">Contact form</a>
   </div>`;
 }
@@ -376,8 +378,8 @@ function contactCard() {
 function careCallout() {
   return `<section class="care-band">
     <h2>Finding care in Chetwynd</h2>
-    <p>If you need us tonight, don't wait on this website. Call 9-1-1 or come to the emergency department.</p>
-    <p>Northern Health lists the Chetwynd Hospital and Health Centre at 5500 Hospital Road, Chetwynd, BC V0C 1J0, phone 250-788-2236, open 24 hours. We don't book appointments here, and this isn't the place for a patient's private details.</p>
+    <p>For a medical emergency, call 9-1-1 or go to the nearest emergency department. This website is not monitored for urgent medical concerns.</p>
+    <p>Northern Health lists the Chetwynd Hospital and Health Centre at 5500 Hospital Road, Chetwynd, BC V0C 1J0, phone 250-788-2236, open 24 hours. For appointments or other medical inquiries, contact your healthcare provider directly. Please do not send personal health information through this website.</p>
     <p><a href="https://www.northernhealth.ca/find-a-facility/hospitals/chetwynd-hospital-and-health-centre">Northern Health facility page</a></p>
   </section>`;
 }
@@ -386,7 +388,7 @@ function personCards(list) {
   return `<ul class="people">${list.map(function (person) {
     return `<li class="person">
       <div class="avatar" aria-hidden="true">${esc(person[2])}</div>
-      <h3>[placeholder]</h3>
+      <h3>${esc(person[1])}</h3>
       <p class="role">${esc(person[1])}</p>
       <a class="more" href="/our-people/">More +</a>
     </li>`;
@@ -508,7 +510,7 @@ function add(opts) {
 add({
   path: "/",
   title: "Home",
-  description: "Public site for the Chetwynd Medical Staff Association in Chetwynd, British Columbia. News, a sample calendar, and a contact form. Care is through the Chetwynd Hospital and Health Centre.",
+  description: "Public site for the Chetwynd Medical Staff Association in Chetwynd, British Columbia. Local medical news, healthcare careers, community information and association contacts.",
   plain: "Chetwynd Medical Staff Association home news calendar contact hospital",
   hero: heroHome(),
   lead: town.homeLead,
@@ -516,7 +518,7 @@ add({
     <ul class="news-list">${currentNews.slice(0, 3).map(newsCard).join("")}</ul>
     <p class="see-more"><a class="more" href="/news/">See more news articles +</a></p>`,
   sidebar: `<h2 class="section-link"><a href="/calendar/">Upcoming Events +</a></h2>
-    <div data-upcoming-list>${events.filter(function (item) { return item.date >= "2026-10-22"; }).slice(0, 6).map(eventRow).join("")}</div>
+    <div data-upcoming-list>${events.filter(function (item) { return item.date >= todayLocal; }).sort(function (a, b) { return a.date.localeCompare(b.date); }).map(eventRow).join("")}</div>
     <p class="see-more"><a class="more" href="/calendar/">See more upcoming events +</a></p>`,
   after: careCallout(),
 });
@@ -542,7 +544,7 @@ add({
     </a>
     <a class="info-card" href="/about/team/">
       <h2>Our Team</h2>
-      <p>A short note on how we sit together. The faces are on Our People.</p>
+      <p>Learn about our association and the people behind local healthcare.</p>
       <span class="more">More +</span>
     </a>
     <a class="info-card" href="/about/healthcare-careers/">
@@ -570,7 +572,7 @@ add({
       <li>Bring back ways of governing that have already worked for a very long time.</li>
       <li>Put forward views that might otherwise be missed, and meet health authority leaders often enough that the conversation is real.</li>
     </ol>
-    <p>Our own written rules aren't on this page yet. When they are, we'll link them.</p>
+
     ${madisonQuote()}
   </div>`,
 });
@@ -578,14 +580,14 @@ add({
 add({
   path: "/about/team/",
   title: "Our Team",
-  description: "How the Chetwynd medical staff sit together. The people we can name are on Our People.",
+  description: "Meet the Chetwynd medical community and learn about the Medical Staff Association.",
   eyebrow: "About Us",
   hero: heroPage("Our Team", "About Us", "hall"),
   sidebar: aboutSidebar("/about/team/"),
   plain: "Our team Chetwynd hospital people named on Our People",
   main: `<div class="prose">
-    <p>We're a small group at a small hospital. You may know us from the clinic, and also from the rink or the grocery line. We try to be worthy of that. The people we can name are on <a href="/our-people/">Our People</a>.</p>
-    <p>A few seats aren't named here yet. We won't invent a person to fill a gap.</p>
+    <p>We're a close-knit team serving a rural community. You may know us from the clinic, the rink or the grocery store. Meet our colleagues on <a href="/our-people/">Our People</a>.</p>
+    <p>For our association’s priorities and guiding principles, visit <a href="/about/mission-and-goals/">Mission and Goals</a>.</p>
     ${madisonQuote()}
   </div>`,
 });
@@ -599,15 +601,15 @@ add({
   sidebar: aboutSidebar("/about/healthcare-careers/"),
   plain: "Healthcare careers doctors nurses allied health training residency Northern Health Chetwynd",
   main: `<div class="prose">
-    <p>This page gathers the public career information we could check, for doctors, nurses, and the other people who keep a small hospital going. Northern Health posts the jobs. We don't.</p>
-    <p>If you are a patient, this is not how you book care. If you need us tonight, call 9-1-1 or come to the emergency department.</p>
+    <p>Explore career opportunities for physicians, nurses and other healthcare professionals in Chetwynd. Northern Health manages its official job postings and applications.</p>
+    <p>This page is for recruitment, not medical appointments. For a medical emergency, call 9-1-1.</p>
     <ul>
       <li><a href="/careers/#physicians">Physicians</a>. The Chetwynd family-medicine posting, and the rural incentives behind it.</li>
-      <li><a href="/careers/#nurses-and-others">Nurses, imaging, lab, allied health, and care aides</a>. Recruitment and retention offers, with the gaps marked.</li>
+      <li><a href="/careers/#nurses-and-others">Nurses, imaging, lab, allied health, and care aides</a>. Recruitment and retention incentives and eligibility requirements.</li>
       <li><a href="/careers/#training">A path in for local people</a>. Paid health-care-assistant training, and the college routes in Dawson Creek and Fort St. John.</li>
       <li><a href="/careers/#residency">Family-medicine residency in this region</a>. Time in Chetwynd from Fort St. John, and a residency based here.</li>
     </ul>
-    <p>The figures live on <a href="/careers/">Careers</a>, each one tied to the page we read. If a number was not on that page, it is marked there, not guessed here.</p>
+    <p>Visit <a href="/careers/">Careers</a> for published figures, eligibility details and links to official sources.</p>
   </div>`,
 });
 
@@ -615,7 +617,7 @@ const newsTags = ["All", "News", "Onboarding", "Education"];
 add({
   path: "/news/",
   title: "News",
-  description: "Announcements for Chetwynd medical staff. Early posts are draft notes, and several details are still placeholders.",
+  description: "Announcements, healthcare news and education for Chetwynd medical staff and the community.",
   hero: heroPage("News", "", "entrance"),
   sidebar: newsSidebar(),
   plain: currentNews.map(function (item) { return item.title + " " + strip(item.html); }).join(" "),
@@ -651,14 +653,15 @@ const eventTags = ["All", "MSA", "Executive", "Education", "Holiday"];
 add({
   path: "/calendar/",
   title: "Calendar",
-  description: "Sample calendar for Chetwynd medical staff meetings. Dates marked placeholder are not confirmed notices.",
+  description: "Public calendar of holidays and scheduled events for the Chetwynd medical community.",
   hero: heroPage("Calendar", "", "falls"),
   sidebarFirst: true,
   plain: events.map(function (item) { return item.title + " " + item.date + " " + item.tag + " " + item.place; }).join(" "),
   sidebar: `<div class="side-card">
       <h2>Filter by date</h2>
       <div class="chip-row">
-        <button class="chip is-active" type="button" data-range="all">All dates</button>
+        <button class="chip is-active" type="button" data-range="upcoming">Upcoming</button>
+        <button class="chip" type="button" data-range="all">All dates</button>
         <button class="chip" type="button" data-range="week">Next week</button>
         <button class="chip" type="button" data-range="month">Next month</button>
         <button class="chip" type="button" data-range="3">Next 3 months</button>
@@ -677,9 +680,9 @@ add({
     <div class="side-card">
       ${monthGrid(2026, 10)}${monthGrid(2026, 11)}${monthGrid(2026, 12)}${monthGrid(2027, 1)}
     </div>`,
-  main: `<div class="prose"><p>We took the made-up meetings off this calendar. What's left are the statutory holidays, which are real. Local events we can actually point to live on <a href="/community/#local-calendar">About Our Community</a>.</p></div>
+  main: `<div class="prose"><p>Browse public dates below. For local festivals, recreation and community activities, visit <a href="/community/#local-calendar">About Our Community</a>.</p></div>
     <div data-event-list>${events.map(eventRow).join("")}</div>
-    <p data-event-empty hidden>No sample events match those filters.</p>`,
+    <p data-event-empty hidden>No events match these filters.</p>`,
 });
 
 events.filter(function (item) { return !item.holiday; }).forEach(function (item) {
@@ -705,13 +708,13 @@ events.filter(function (item) { return !item.holiday; }).forEach(function (item)
 add({
   path: "/contact/",
   title: "Contact",
-  description: "Contact the Chetwynd Medical Staff Association at Admin@chetwyndmedical.ca. Phone and mailing address are still placeholders. Hospital details are Northern Health's published numbers.",
+  description: "Contact the Chetwynd Medical Staff Association at Admin@chetwyndmedical.ca. Hospital contact information is also available.",
   hero: heroPage("Contact", "", "pine"),
   sidebar: `<div class="side-card">
       <h2>Association</h2>
       <p>Email: ${emailLink()}</p>
-      <p>Phone: not listed here yet</p>
-      <p>Mailing address: not listed here yet</p>
+
+
     </div>
     <div class="side-card">
       <h2>Health centre</h2>
@@ -720,9 +723,9 @@ add({
       <p>Emergency department: 24 hours</p>
       <p><a href="https://www.northernhealth.ca/find-a-facility/hospitals/chetwynd-hospital-and-health-centre">Facility page</a></p>
     </div>`,
-  plain: "Contact Admin@chetwyndmedical.ca form phone mailing address placeholder Chetwynd Hospital and Health Centre 5500 Hospital Road 250-788-2236",
+  plain: "Contact Admin@chetwyndmedical.ca form association email Chetwynd Hospital and Health Centre 5500 Hospital Road 250-788-2236",
   main: `<div class="prose">
-      <p>Write to ${emailLink()}, or use the form. A star means we need that field. Please don't include a patient's private health details. We don't have a public phone or mailing address on this site yet.</p>
+      <p>For association and general inquiries, email ${emailLink()} or use the form. Fields marked with an asterisk are required. This is not a clinical contact form; please do not include personal health information.</p>
     </div>
     <form class="stack-form" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="contact">
@@ -776,7 +779,7 @@ add({
   plain: "Search public pages of this website",
   main: `<form id="site-search" class="stack-form" role="search" action="/search/" method="get">
       <label for="q">Search this site</label>
-      <input id="q" name="q" type="search" placeholder="Try calendar, Northern Health, or placeholder">
+      <input id="q" name="q" type="search" placeholder="Try careers, calendar, or Northern Health">
       <p><button class="btn" type="submit">Search</button></p>
     </form>
     <div id="search-results"><p>Enter a word to search the public pages.</p></div>
