@@ -223,14 +223,18 @@ function heroPicture(key) {
 }
 
 function heroHome() {
-  return `<section class="hero" aria-label="Introduction">
-    <div class="hero-slides">${heroPicture("highway")}</div>
+  return `<section class="hero hero-home" aria-label="Introduction">
+    <div class="hero-slides">${heroPicture("townsite")}</div>
     <div class="hero-shade"></div>
     <div class="wrap hero-inner">
-      <h1>Local care. Stronger rural communities.</h1>
-      <p class="hero-kicker">Welcome to the Chetwynd Medical Staff Association. We live and work in this valley, caring for our neighbours and advocating for the future of rural medicine.</p>
-      <div class="town-cta-row"><a class="btn" href="/careers/">Work with us</a><a class="btn" href="/community/">Discover Chetwynd</a><a class="btn" href="/contact/">Healthcare contacts</a></div>
-      ${heroCredit("highway")}
+      <p class="eyebrow">Chetwynd · Northeastern British Columbia</p>
+      <h1>Local care.<br>Stronger rural communities.</h1>
+      <p class="hero-kicker">We are the physicians and medical staff of Chetwynd, working together for our patients, our community and the future of rural medicine.</p>
+      <div class="home-actions">
+        <a class="cmsa-action cmsa-action-gold" href="/careers/">Explore healthcare careers <span aria-hidden="true">→</span></a>
+        <a class="cmsa-action cmsa-action-outline" href="/contact/">Healthcare contacts</a>
+      </div>
+      ${heroCredit("townsite")}
     </div>
   </section>`;
 }
@@ -497,6 +501,45 @@ function honeypot() {
 const pages = [];
 const town = renderTown(esc);
 
+function homeWelcome() {
+  const links = [
+    ["01", "Find local healthcare", "Hospital contact information and how to reach the association.", "/contact/"],
+    ["02", "Build your career", "Physician opportunities, recruitment incentives and training.", "/careers/"],
+    ["03", "Meet our people", "The colleagues, personalities and stories behind local healthcare.", "/our-people/"],
+    ["04", "Our mission", "Practical reforms and a stronger local voice in rural healthcare.", "/about/mission-and-goals/"],
+  ];
+  return `<section class="home-gateway" aria-labelledby="home-gateway-title">
+    <div class="cmsa-section-head"><p class="cmsa-kicker">Welcome to Chetwynd Medical</p><h2 id="home-gateway-title">How can we help?</h2></div>
+    <div class="home-link-grid">${links.map(function (item) {
+      return `<a class="home-link-card" href="${item[3]}"><span class="home-link-number" aria-hidden="true">${item[0]}</span><h3>${esc(item[1])}</h3><p>${esc(item[2])}</p><span class="home-link-arrow" aria-hidden="true">→</span></a>`;
+    }).join("")}</div>
+    <p class="home-safety">For a medical emergency, call <strong>9-1-1</strong>. This association website does not provide appointments or urgent clinical advice.</p>
+  </section>
+  <section class="home-recruit" aria-labelledby="home-recruit-title">
+    <div class="home-recruit-copy">
+      <p class="cmsa-kicker">Make a meaningful move</p>
+      <h2 id="home-recruit-title">A rewarding career.<br>A life beyond the hospital.</h2>
+      <p>Explore full-scope rural family practice, emergency medicine and the professional opportunities of working in a small northern community. Discover the outdoors, the people and the everyday life that make Chetwynd home.</p>
+      <div class="home-actions"><a class="cmsa-action cmsa-action-gold" href="/careers/#physicians">Physician opportunities <span aria-hidden="true">→</span></a><a class="cmsa-action cmsa-action-outline" href="/community/">Discover our community</a></div>
+    </div>
+    <figure class="home-recruit-photo">${heroPicture("baldy")}<figcaption>${heroCredit("baldy")}</figcaption></figure>
+  </section>`;
+}
+
+function homeCommunity() {
+  const cards = [
+    ["powder", "Explore the mountains", "Skiing and winter adventures in the Pine Pass.", "/community/"],
+    ["falls", "Discover the outdoors", "Waterfalls, parks and the beauty of the Peace region.", "/community/"],
+    ["entrance", "A community with character", "Chetwynd's chainsaw carvings and local traditions.", "/community/"],
+  ];
+  return `<section class="home-discover" aria-labelledby="home-discover-title">
+    <div class="cmsa-section-head"><p class="cmsa-kicker">Beyond the clinic</p><h2 id="home-discover-title">Get to know our corner of B.C.</h2><p>A closer look at the community, the landscape and life in northeastern British Columbia.</p></div>
+    <div class="home-photo-grid">${cards.map(function (item) {
+      return `<article class="home-photo-card"><a class="home-photo-link" href="${item[3]}">${heroPicture(item[0])}<div><h3>${esc(item[1])}</h3><p>${esc(item[2])}</p><span class="more">Explore +</span></div></a><div class="home-photo-credit">${heroCredit(item[0])}</div></article>`;
+    }).join("")}</div>
+  </section>`;
+}
+
 function add(opts) {
   pages.push({
     path: opts.path,
@@ -513,14 +556,14 @@ add({
   description: "Public site for the Chetwynd Medical Staff Association in Chetwynd, British Columbia. Local medical news, healthcare careers, community information and association contacts.",
   plain: "Chetwynd Medical Staff Association home news calendar contact hospital",
   hero: heroHome(),
-  lead: town.homeLead,
-  main: `<h2 class="section-link"><a href="/news/">Recent News +</a></h2>
+  lead: homeWelcome(),
+  main: `<h2 class="section-link"><a href="/news/">Latest news &amp; advocacy <span aria-hidden="true">+</span></a></h2>
     <ul class="news-list">${currentNews.slice(0, 3).map(newsCard).join("")}</ul>
     <p class="see-more"><a class="more" href="/news/">See more news articles +</a></p>`,
   sidebar: `<h2 class="section-link"><a href="/calendar/">Upcoming Events +</a></h2>
     <div data-upcoming-list>${events.filter(function (item) { return item.date >= todayLocal; }).sort(function (a, b) { return a.date.localeCompare(b.date); }).map(eventRow).join("")}</div>
     <p class="see-more"><a class="more" href="/calendar/">See more upcoming events +</a></p>`,
-  after: careCallout(),
+  after: homeCommunity() + town.homeLead + careCallout(),
 });
 
 add({

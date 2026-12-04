@@ -123,21 +123,41 @@ function renderTown(esc) {
       <p>Last reviewed ${esc(longDate(announcements.lastUpdated))}. Follow the source links for the latest details.</p>
     </div>
     <div class="town-notes">
-      ${announcements.items.map(function (item) {
+      ${announcements.items.slice().sort(function (a, b) { return b.date.localeCompare(a.date); }).map(function (item) {
         return `<article class="town-note">
           <p class="news-date"><time datetime="${esc(item.date)}">${esc(longDate(item.date))}</time></p>
           <h3>${esc(item.title)}</h3>
-          ${paragraphs(item.paragraphs)}
-
-          <h4>Sources</h4>
-          ${sourceList(item.sources)}
+          <p>${esc(item.paragraphs[0])}</p>
+          <details class="announcement-details">
+            <summary>Read full update &amp; sources</summary>
+            ${paragraphs(item.paragraphs.slice(1))}
+            <h4>Sources</h4>
+            ${sourceList(item.sources)}
+          </details>
         </article>`;
       }).join("")}
     </div>
   </section>`;
 
   const careersMain = `<div class="town">
-    <p class="town-lead">Build a rewarding healthcare career in Chetwynd. Explore recruitment incentives, training and residency opportunities published by Northern Health and the Province as of ${CHECKED}. Offers and eligibility may change; confirm details directly with the recruiting organization.</p>
+    <div class="career-intro">
+      <p class="cmsa-kicker">Work where your contribution matters</p>
+      <h2>Practise broadly. Live fully.</h2>
+      <p class="town-lead">Chetwynd brings together rural family practice, emergency care and a close-knit community. Explore opportunities for physicians, nurses, allied health professionals and learners, and get to know the people you could work alongside.</p>
+      <nav class="career-jump" aria-label="Explore career pathways"><a href="#physicians">Physicians</a><a href="#nurses-and-others">Nursing &amp; allied health</a><a href="#training">Paid training</a><a href="#residency">Residency</a></nav>
+    </div>
+    <section class="career-highlights" aria-labelledby="career-highlights-title">
+      <div class="cmsa-section-head"><p class="cmsa-kicker">Physician recruitment</p><h2 id="career-highlights-title">Incentives worth exploring</h2></div>
+      <div class="career-stat-grid">
+        <article class="career-stat"><strong>$20,000</strong><h3>Recruitment incentive</h3><p>One-time payment for eligible physicians; pro-rated for part-time work.</p></article>
+        <article class="career-stat"><strong>$9–15k</strong><h3>Relocation support</h3><p>Depends on origin and eligibility; a two-year service commitment applies.</p></article>
+        <article class="career-stat"><strong>$400k+</strong><h3>Advertised gross income</h3><p>Estimate in the Chetwynd physician posting recorded on ${CHECKED}.</p></article>
+        <article class="career-stat"><strong>25.06%</strong><h3>Rural retention premium</h3><p>Plus a listed annual flat fee of $38,836 in the same dated posting.</p></article>
+      </div>
+      <p class="career-terms">All amounts are Canadian dollars. The job-specific figures are from the association's ${CHECKED} source record, not a guarantee of current terms or take-home income. Benefits depend on eligibility and contract arrangements and should not simply be added together. Confirm the latest offer with Northern Health.</p>
+      <p class="career-source-links"><a href="https://physicians.northernhealth.ca/living-working-here/rural-programs-incentives">Northern Health incentive details</a> · <a href="https://physicianjobs.northernhealth.ca/ViewJobPosting/192">Chetwynd physician posting</a></p>
+      <div class="career-contact"><div><h3>Considering a move to Chetwynd?</h3><p>Contact the association to learn about local practice and life in the community, or use Northern Health's official recruitment channels to apply.</p></div><a class="cmsa-action cmsa-action-dark" href="/contact/">Contact the MSA <span aria-hidden="true">→</span></a></div>
+    </section>
     <div class="town-cta-row">
       ${cta("https://physicianjobs.northernhealth.ca/ViewJobPosting/192", "Chetwynd family-medicine posting")}
       ${cta("https://physicianjobs.northernhealth.ca/", "All Northern Health physician jobs")}
@@ -147,6 +167,11 @@ function renderTown(esc) {
 
     <section class="town-section" id="physicians">
       <h2>Physicians</h2>
+      <div class="career-practice-grid">
+        <article><h3>Full-scope medicine</h3><p>Explore family medicine and emergency coverage in a rural setting.</p></article>
+        <article><h3>Professional development</h3><p>Learn about rural education, continuing medical education and residency pathways.</p></article>
+        <article><h3>Life in the North</h3><p>Explore housing, recreation and community events before making a move.</p><a href="/community/">Explore Chetwynd →</a></article>
+      </div>
       <p>Northern Health's physician page lists a one-time recruitment incentive of $15,000 in Prince George and $20,000 in its other communities, pro-rated when the work is less than full time. Chetwynd is in the $20,000 group on that page.</p>
       <p>The same page lists a relocation stipend for physicians who agree to two years in a named rural community: $9,000 for a move inside B.C., $12,000 from elsewhere in Canada, and $15,000 from outside Canada. It is not available to someone moving from a B.C. community that already has a recruitment and retention agreement.</p>
       <div class="town-offer">
@@ -475,8 +500,8 @@ function renderTown(esc) {
         path: "/careers/",
         title: "Careers, Opportunities and Recruitment",
         description: "Northern Health and B.C. recruitment offers for Chetwynd, paid health-care-assistant training, and UBC family-practice residency paths that include Chetwynd. Figures are cited and dated.",
-        kicker: "Explore careers, training and the benefits of rural practice.",
-        heroTitle: "Work beside the people who already live here",
+        kicker: "Meaningful work, broad clinical opportunities and a community to call home.",
+        heroTitle: "Build your healthcare career in Chetwynd",
         main: careersMain,
         plain: "Careers physicians nurses LPN RN HCA imaging laboratory allied health Health Career Access Program Northern Health rural retention residency Fort St. John Chetwynd UBC",
       },

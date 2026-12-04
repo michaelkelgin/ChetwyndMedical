@@ -1073,3 +1073,99 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: 0.7; }
   .hero-town h1 { max-width: 20ch; }
   .town-cta { width: 100%; justify-content: center; }
 }
+
+
+/* Public homepage and recruitment refresh — scoped to the new sections. */
+:root { --cmsa-forest: #153c35; --cmsa-deep: #102c2a; --cmsa-gold: #e7bd79; --cmsa-border: #dce4e0; }
+.hero.hero-home { min-height: clamp(30rem, 55vw, 40rem); background: var(--cmsa-deep); }
+.hero.hero-home .hero-shade { background: linear-gradient(90deg, rgba(10,32,29,.96) 0%, rgba(10,32,29,.86) 38%, rgba(10,32,29,.46) 76%, rgba(10,32,29,.22) 100%); }
+.hero-home .hero-inner { padding-top: 3.3rem; padding-bottom: 3.3rem; }
+.hero-home .eyebrow { color: #f0d4a6; letter-spacing: .12em; }
+.hero-home h1 { font-size: clamp(2.35rem, 5.8vw, 4.8rem); font-weight: 900; line-height: 1.04; letter-spacing: -.045em; max-width: 16ch; }
+.hero-home .hero-kicker { max-width: 36rem; line-height: 1.6; color: #f0f4f2; }
+.home-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; align-items: center; }
+.cmsa-action { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 48px; padding: .75rem 1.15rem; border: 1px solid transparent; border-radius: 7px; font-weight: 700; line-height: 1.3; text-decoration: none; }
+.cmsa-action:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cmsa-action-gold { background: var(--cmsa-gold); color: #192c25; }
+.cmsa-action-outline { border-color: #b8cbc4; color: #fff; background: #153c3540; }
+.cmsa-action-dark { background: var(--cmsa-forest); color: #fff; }
+.cmsa-action:focus-visible, .career-jump a:focus-visible, .home-link-card:focus-visible, .home-photo-link:focus-visible { outline: 3px solid #b8791e; outline-offset: 4px; }
+.hero-home .cmsa-action:focus-visible, .home-recruit .cmsa-action:focus-visible { outline-color: white; }
+.cmsa-kicker { color: #3c6b5a; text-transform: uppercase; font-size: .77rem; font-weight: 900; letter-spacing: .11em; margin: 0 0 .5rem; }
+.cmsa-section-head { max-width: 46rem; margin: 0 0 1.25rem; }
+.cmsa-section-head h2, .career-intro h2 { color: var(--cmsa-deep); font-size: clamp(1.7rem, 3.3vw, 2.5rem); letter-spacing: -.025em; line-height: 1.2; margin: 0 0 .5rem; }
+.cmsa-section-head p:last-child { margin-bottom: 0; }
+.home-gateway, .home-discover { margin: 2.5rem 0; }
+.home-link-grid, .career-stat-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .9rem; }
+.home-link-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 1.15rem; background: #fff; border: 1px solid var(--cmsa-border); border-radius: 12px; color: var(--cmsa-deep); box-shadow: 0 5px 18px rgba(15,45,35,.05); }
+.home-link-card:hover { border-color: #59816e; text-decoration: none; box-shadow: 0 8px 22px rgba(15,45,35,.10); }
+.home-link-card:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+.home-link-number { color: #53796b; font-size: .8rem; font-weight: 900; letter-spacing: .12em; }
+.home-link-card h3 { margin: .8rem 0 .4rem; font-size: 1.18rem; line-height: 1.25; }
+.home-link-card p { color: var(--muted); font-size: .94rem; margin: 0 0 .9rem; }
+.home-link-arrow { margin-top: auto; font-size: 1.3rem; font-weight: 700; color: #286a51; }
+.home-safety { border-left: 3px solid #9d6935; padding: .55rem .8rem; font-size: .92rem; color: #4c514e; background: #f7f5ef; border-radius: 0 5px 5px 0; margin: 1rem 0 0; }
+.home-recruit { display: grid; grid-template-columns: 1.12fr .88fr; overflow: hidden; border-radius: 15px; background: var(--cmsa-forest); color: #fff; margin: 2rem 0 3rem; }
+.home-recruit-copy { padding: clamp(1.5rem,4vw,3rem); align-self: center; }
+.home-recruit .cmsa-kicker { color: #f0d4a6; }
+.home-recruit h2 { margin: 0 0 1rem; color: #fff; font-size: clamp(1.7rem,3.4vw,2.6rem); line-height: 1.15; letter-spacing: -.02em; }
+.home-recruit-copy > p:not(.cmsa-kicker) { color: #e5eee9; }
+.home-recruit-photo { margin: 0; min-height: 17rem; position: relative; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; }
+.home-recruit-photo picture, .home-recruit-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.home-recruit-photo figcaption { background: #102c2ae8; padding: .55rem .8rem; }
+.home-recruit-photo .hero-credit { margin: 0; font-size: .7rem; }
+.home-photo-grid, .career-practice-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.home-photo-card { min-width: 0; overflow: hidden; border-radius: 12px; border: 1px solid var(--cmsa-border); background: #fff; }
+.home-photo-link { display: block; color: var(--cmsa-deep); }
+.home-photo-link:hover { text-decoration: none; }
+.home-photo-link:hover h3 { text-decoration: underline; }
+.home-photo-link picture { display: block; aspect-ratio: 16/10; background: #dce4e0; }
+.home-photo-link img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.home-photo-link > div { padding: 1rem 1rem .65rem; }
+.home-photo-link h3 { font-size: 1.12rem; margin: 0 0 .35rem; }
+.home-photo-link p { font-size: .92rem; margin: 0 0 .5rem; color: var(--muted); }
+.home-photo-credit { padding: 0 1rem .8rem; }
+.home-photo-credit .hero-credit, .home-photo-credit .hero-credit a { color: #52635a; font-size: .72rem; }
+.home-photo-credit .hero-credit { margin: 0; }
+.town-board { border: 1px solid var(--cmsa-border); border-radius: 14px; background: #f4f7f5; padding: clamp(1rem,3vw,1.6rem); margin: 2.5rem 0; }
+.town-board-head h2 { color: var(--cmsa-deep); }
+.town-note { border: 1px solid var(--cmsa-border); box-shadow: none; }
+.announcement-details summary { color: var(--blue); font-weight: 700; cursor: pointer; padding: .4rem 0; }
+.announcement-details summary:hover { text-decoration: underline; }
+.career-intro { margin: .5rem 0 2rem; }
+.career-jump { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.15rem; }
+.career-jump a { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid #b8cbc1; background: #f3f7f4; color: #204e3c; font-weight: 700; font-size: .94rem; border-radius: 7px; padding: .55rem .85rem; }
+.career-highlights { padding: clamp(1rem,3vw,1.6rem); margin: 1.5rem 0 2rem; border-radius: 14px; border: 1px solid var(--cmsa-border); background: #f4f7f5; }
+.career-stat { background: #fff; border: 1px solid var(--cmsa-border); border-top: 4px solid #588374; border-radius: 9px; padding: 1rem; min-width: 0; }
+.career-stat strong { display: block; color: var(--cmsa-forest); font-size: clamp(1.65rem,3.5vw,2.45rem); line-height: 1.15; font-weight: 900; letter-spacing: -.035em; }
+.career-stat h3 { color: var(--cmsa-deep); font-size: 1.02rem; line-height: 1.3; margin: .55rem 0 .3rem; }
+.career-stat p, .career-terms, .career-source-links { font-size: .91rem; color: var(--muted); margin: .3rem 0; }
+.career-terms { margin-top: 1rem; }
+.career-source-links { margin-top: .75rem; }
+.career-contact { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; padding: 1.1rem; margin-top: 1.3rem; background: #e5eee8; border-radius: 8px; }
+.career-contact h3, .career-contact p { margin: 0; }
+.career-contact h3 { color: var(--cmsa-deep); margin-bottom: .3rem; }
+.career-contact .cmsa-action { flex-shrink: 0; }
+.career-practice-grid article { background: #f7f8f6; border: 1px solid var(--cmsa-border); border-radius: 9px; padding: 1rem; }
+.career-practice-grid h3 { margin: 0 0 .4rem; color: var(--cmsa-deep); font-size: 1.1rem; }
+.career-practice-grid p { margin: 0; font-size: .94rem; }
+.career-practice-grid a { display: inline-block; margin-top: .6rem; }
+.town-section[id] { scroll-margin-top: 2rem; }
+@media (max-width: 850px) {
+  .home-link-grid, .career-stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .home-recruit { grid-template-columns: 1fr; }
+  .home-recruit-photo { min-height: 15rem; }
+  .hero.hero-home .hero-shade { background: linear-gradient(90deg, rgba(10,32,29,.95),rgba(10,32,29,.73)); }
+}
+@media (max-width: 560px) {
+  .home-photo-grid, .career-practice-grid { grid-template-columns: 1fr; }
+  .home-link-grid, .career-stat-grid { gap: .6rem; }
+  .home-link-card, .career-stat { padding: .85rem; }
+  .home-link-card h3 { font-size: 1.05rem; }
+  .home-link-card p { font-size: .9rem; }
+  .hero-home .hero-inner { padding-top: 2.6rem; padding-bottom: 2.5rem; }
+  .home-actions { align-items: stretch; }
+  .home-actions .cmsa-action { width: 100%; }
+  .career-contact { align-items: stretch; flex-direction: column; }
+  .career-contact .cmsa-action { align-self: stretch; }
+}
